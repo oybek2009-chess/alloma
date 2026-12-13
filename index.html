@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alloma — O'zbek korpusi</title>
+<meta name="description" content="O'zbek allomalari, ismlar ma'nosi, maqol va iboralar — o'quvchilar, adabiyotshunoslar va tarjimonlar uchun.">
+<meta name="theme-color" content="#16325c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("aloma-mavzu") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+</head>
+<body>
+
+<header class="topbar"><div class="ichi">
+  <a class="logo" href="#bosh" aria-label="Alloma — bosh sahifa">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#16325c"/><g fill="none" stroke="#e6b43c" stroke-width="2"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3.2" fill="#3cc8c0"/></svg>
+    <span><b>Alloma</b><small>O'zbek tili korpusi</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Asosiy menyu"></nav>
+  <span class="holat" id="net"><i></i><span>online</span></span>
+  <button class="ikonbtn" id="mavzu" title="Kunduzgi / tungi rejim" aria-label="Kunduzgi yoki tungi rejim"></button>
+  <button class="menyu-tugma" id="menyu-tugma" aria-expanded="false" aria-controls="mega"><i data-ik=layout-grid></i><span>Menyu</span></button>
+</div></header>
+<div class="mega" id="mega" hidden></div>
+
+<main id="ilova"></main>
+<div class="lb" id="lb" hidden></div>
+
+<footer class="futer">
+  <div class="f-fon" aria-hidden="true"></div>
+  <div class="f-cta"><div class="ichi">
+    <div><small>Alloma.uz</small><h2>Ming yillik meros — <em>har kuni yangi kashfiyot</em>.</h2><p>Taklifingiz, xato haqida xabaringiz yoki g'oyangiz bormi? Yozing — har biriga javob beraman.</p></div>
+    <div class="f-cta-tugma"><a class="f-asosiy" href="https://t.me/x3_stone" target="_blank" rel="noopener"><img src="icons/telegram.svg" alt=""> Telegramda yozish</a><button class="f-yuqori" data-f-yuqori aria-label="Sahifa boshiga qaytish"><i data-ik=chevron-left></i> Yuqoriga</button></div>
+  </div></div>
+  <div class="ichi f-ustunlar">
+    <div class="f-brend">
+      <a class="logo" href="#bosh" aria-label="Alloma — bosh sahifa">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0b1830"/><g fill="none" stroke="#e6b43c" stroke-width="2"><rect x="11" y="11" width="18" height="18"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3.2" fill="#3cc8c0"/></svg>
+        <span><b>Alloma</b><small>O'zbek tili korpusi</small></span></a>
+      <p>Al-Xorazmiydan bugungacha — allomalar, ularning asarlari va laqablari, ismlar ma'nosi va xalq maqollari. 10–11-sinf o'quvchilari va adabiyot ixlosmandlari uchun bepul.</p>
+      <div class="f-raqam" id="f-raqam"></div>
+    </div>
+    <nav class="f-ustun" aria-label="Bo'limlar"><h4>Bo'limlar</h4>
+      <a href="#bosh"><i data-ik=house></i> Bosh sahifa</a><a href="#allomalar"><i data-ik=landmark></i> Allomalar</a>
+      <a href="#ismlar"><i data-ik=type></i> Ismlar ma'nosi</a><a href="#maqollar"><i data-ik=message-circle></i> Maqollar va iboralar</a>
+      <a href="#haqida"><i data-ik=info></i> Loyiha haqida</a></nav>
+    <nav class="f-ustun" aria-label="Davrlar"><h4>Davrlar</h4>
+      <a href="#allomalar" data-f-davr="ilk">IX–XII asr</a><a href="#allomalar" data-f-davr="temur">Temuriylar</a><a href="#allomalar" data-f-davr="xonlik">Xonliklar</a>
+      <a href="#allomalar" data-f-davr="jadid">Jadidlar</a><a href="#allomalar" data-f-davr="xx">XX asr</a><a href="#allomalar" data-f-davr="yangi">XX asr oxiri – XXI asr</a></nav>
+    <nav class="f-ustun" aria-label="Tezkor"><h4>Tezkor</h4>
+      <a href="#bosh" data-f-tasodif><i data-ik=dices></i> Tasodifiy alloma</a>
+      <a href="#bosh" data-f-menyu><i data-ik=layout-grid></i> Barcha bo'limlar <kbd>M</kbd></a>
+      <a href="#reyting"><i data-ik=trophy></i> Reyting</a>
+      <a href="#statistika"><i data-ik=gauge></i> Statistika</a>
+      <a href="#haqida"><i data-ik=copyright></i> Mualliflik huquqi</a>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uz" target="_blank" rel="noopener"><i data-ik=book-open></i> Vikipediya — CC BY-SA 4.0</a>
+      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener"><i data-ik=images></i> Wikimedia Commons</a></nav>
+    <div class="f-ustun f-aloqa"><h4>Sayt muallifi</h4>
+      <a href="https://t.me/x3_stone" target="_blank" rel="noopener"><img src="icons/telegram.svg" alt=""><span><small>Telegram</small>@x3_stone</span></a>
+      <a href="mailto:pb8074485@gmail.com?subject=Alloma.uz"><img src="icons/gmail.svg" alt=""><span><small>Gmail</small>pb8074485@gmail.com</span></a>
+      <a href="tel:+998932838133"><img src="icons/telefon.svg" alt=""><span><small>Telefon</small>+998 93 283 81 33</span></a></div>
+  </div>
+  <div class="f-past"><div class="ichi">
+    <span>© 2026 Alloma.uz. Barcha huquqlar himoyalangan.</span>
+    <span>Matnlar: Vikipediya (CC BY-SA 4.0) · Rasmlar: Wikimedia Commons · Belgilar: Lucide (ISC)</span>
+    <span class="f-yurak">O'zbekistonda <i data-ik=sparkles></i> mehr bilan yaratilgan</span>
+  </div></div>
+</footer>
+<a class="aloqa-btn" href="https://t.me/x3_stone" target="_blank" rel="noopener" title="Sayt muallifiga Telegramda yozish" aria-label="Sayt muallifiga Telegramda yozish">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>
+  <span>Muallifga yozish</span></a>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="allomalar.js"></script>
+<script src="profil.js"></script>
+<script src="wiki.js"></script>
+<script src="fonlar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
