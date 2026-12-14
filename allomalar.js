@@ -60,7 +60,7 @@ window.ALLOMALAR = [
   ["O'tkir Hoshimov", "", "1941–2013", "yangi", "o'zbek", "nasr", "«Ikki eshik orasi», «Dunyoning ishlari», «Bahor qaytmaydi»", ""],
   ["Rauf Parfi", "", "1943–2005", "yangi", "o'zbek", "she'riyat", "", ""],
   ["Tohir Malik", "", "1946–2019", "yangi", "o'zbek", "nasr", "«Shaytanat», «Alvido, bolalik»", ""],
-  ["Shavkat Rahmon", "", "1950–1990", "yangi", "o'zbek", "she'riyat", "", ""],
+  ["Shavkat Rahmon", "", "1950–1996", "yangi", "o'zbek", "she'riyat", "", ""],
   ["Shayx Muhammad Sodiq Muhammad Yusuf", "", "1952–2015", "yangi", "o'zbek, arab", "diniy ilm", "«Hadis va hayot»", ""],
   ["Muhammad Yusuf", "", "1954–2001", "yangi", "o'zbek", "she'riyat", "", "Xalq shoiri."],
 
@@ -105,7 +105,7 @@ window.ALLOMALAR = [
   ["Yahyo G'ulomov", "", "1908–1977", "xx", "o'zbek, rus", "arxeologiya", "«Xorazmning sug'orilish tarixi»", ""],
   ["Ibrohim Mo'minov", "", "1908–1974", "xx", "o'zbek, rus", "falsafa, tarix", "", "«Amir Temurning O'rta Osiyo tarixida tutgan o'rni» risolasi muallifi."],
   ["Komil Yashin", "", "1909–1997", "xx", "o'zbek", "dramaturgiya", "«Nurxon»", ""],
-  ["Izzat Sulton", "", "1910–2000", "xx", "o'zbek", "adabiyotshunoslik", "«Adabiyot nazariyasi»", ""],
+  ["Izzat Sulton", "", "1910–2001", "xx", "o'zbek", "adabiyotshunoslik", "«Adabiyot nazariyasi»", ""],
   ["Habib Abdullayev", "", "1912–1962", "xx", "rus, o'zbek", "geologiya", "", "O'zbekiston Fanlar akademiyasining birinchi prezidenti."],
   ["Toshmuhammad Sarimsoqov", "", "1915–1995", "xx", "rus, o'zbek", "matematika", "", "Ehtimollar nazariyasi bo'yicha olim."],
   ["Shuhrat", "G'ulom Alimov", "1918–1993", "xx", "o'zbek", "nasr, she'riyat", "«Oltin zanglamas»", "Qatag'on qilinib, keyin oqlangan."],
@@ -113,9 +113,9 @@ window.ALLOMALAR = [
   ["Asqad Muxtor", "", "1920–1997", "xx", "o'zbek", "nasr, she'riyat", "«Chinor»", ""],
   ["Saida Zunnunova", "", "1926–1977", "xx", "o'zbek", "she'riyat, nasr", "", ""],
   ["Ozod Sharafiddinov", "", "1929–2005", "yangi", "o'zbek", "adabiyotshunoslik, tarjima", "«Ijodni anglash baxti»", "«Jahon adabiyoti» jurnalining asoschisi."],
-  ["Xudoyberdi To'xtaboyev", "", "1932-yilda tug'ilgan", "yangi", "o'zbek", "bolalar adabiyoti", "«Sariq devni minib»", ""],
+  ["Xudoyberdi To'xtaboyev", "", "1932–2021", "yangi", "o'zbek", "bolalar adabiyoti", "«Sariq devni minib»", ""],
   ["Muhammad Ali", "", "1942-yilda tug'ilgan", "yangi", "o'zbek", "nasr, she'riyat", "«Ulug' saltanat»", "Temuriylar haqidagi roman-epopeya muallifi."],
-  ["Anvar Obidjon", "", "1947-yilda tug'ilgan", "yangi", "o'zbek", "bolalar adabiyoti", "«Dahshatli Meshpolvon»", ""],
+  ["Anvar Obidjon", "", "1947–2020", "yangi", "o'zbek", "bolalar adabiyoti", "«Dahshatli Meshpolvon»", ""],
   ["Halima Xudoyberdiyeva", "", "1947–2018", "yangi", "o'zbek", "she'riyat", "", "O'zbekiston xalq shoiri."],
   ["Erkin A'zam", "", "1950-yilda tug'ilgan", "yangi", "o'zbek", "nasr", "", ""]
 ].map(([ism, asl, yil, davr, til, soha, asar, izoh]) => ({ ism, asl, yil, davr, til, soha, asar, izoh }));

@@ -1366,39 +1366,57 @@ function reytingTurlari() {
   const A = ALLOMALAR, Y = A.map(x => ({ x, ...yillar(x) }));
   const pr = x => PROFIL[x.ism] || {};
   const al = (x, qiymat, birlik, izoh = "") => ({ x, nom: x.ism, qiymat, birlik, izoh: izoh || `${x.yil} · ${x.soha}`, href: `#alloma/${idx(x)}` });
-  const soz = s => norm(s).split(/[\s,;()«»'-]+/);
-  const ismdagilar = i => A.filter(a => soz(a.ism + " " + (a.asl || "")).includes(norm(i.ism)));
+  const M = window.REYTING_M || {};
+  // Allomaning o'z ismlari: ism + asl ism + aniqlashtirilgan asl ism.
+  // «ibn X» (ota ismi), «Abu X» (kunya — o'g'il ismi) va «X o'g'li» hisobga olinmaydi.
+  const VARIANT = { abdulloh: "abdulla", abdullo: "abdulla" };
+  const ozIsmlar = a => {
+    const w = norm(a.ism + " " + (a.asl || "")).split(/[\s,;()«»—-]+/).filter(Boolean), r = new Set();
+    w.forEach((t, i) => {
+      if (["ibn", "bin", "abu", "abul"].includes(w[i - 1]) || ["o'g'li", "qizi"].includes(w[i + 1])) return;
+      r.add(VARIANT[t] || t);
+    });
+    for (const q of M.ISM_QOSH?.[a.ism] || []) r.add(norm(q));
+    for (const q of M.ISM_CHIQAR?.[a.ism] || []) r.delete(q);
+    return r;
+  };
+  const ISM_TOP = new Map(A.map(a => [a, ozIsmlar(a)]));
+  const ismdagilar = i => A.filter(a => ISM_TOP.get(a).has(norm(i.ism)));
+  const asar = x => M.ASAR?.[x.ism] || [asarSoni(x), ""];
+  const tillar = x => M.TIL?.[x.ism] || x.til.split(/,\s*/);
+  const sohalar = x => M.SOHALAR?.[x.ism] || x.soha.split(/,\s*/);
+  const Y2 = Y.map(o => o.tug ? o : M.TUG?.[o.x.ism] ? { ...o, tug: M.TUG[o.x.ism][0], vaf: o.vaf || M.TUG[o.x.ism][1], taxm: true } : o);
   return [
-    { id: "ism", nom: "Ismlar", ik: "type", sar: "Allomalar orasida eng ko'p uchragan ismlar", izoh: "Ism nechta allomaning ismi yoki asl ismida uchrashi bo'yicha.",
+    { id: "ism", nom: "Ismlar", ik: "type", sar: "Allomalar orasida eng ko'p uchragan ismlar", izoh: "Ism nechta allomaning ismi, to'liq ismi yoki taxallusida uchrashi bo'yicha (ota ismi — «ibn …» — sanalmaydi).",
       q: ISMLAR.map(i => { const l = ismdagilar(i); return { nom: i.ism, qiymat: l.length, birlik: "alloma", izoh: l.slice(0, 3).map(a => a.ism).join(", ") + (l.length > 3 ? " …" : ""), ismk: ISMLAR.indexOf(i), harf: i.ism[0] }; }).filter(r => r.qiymat) },
     { id: "mashhur", nom: "Vikipediya", ik: "globe", sar: "Vikipediyada eng batafsil yoritilgan allomalar", izoh: HAJM ? "Inglizcha Vikipediyadagi maqola hajmi bo'yicha — dunyo miqyosidagi mashhurlik ko'rsatkichi." : "Ma'lumot yuklanmoqda…",
       q: A.filter(x => hajm(x)).map(x => al(x, Math.round(hajm(x) / 1024), "KB")) },
     { id: "laqab", nom: "Laqablar", ik: "tag", sar: "Eng ko'p laqab va taxallusga ega allomalar", izoh: "Profilda kiritilgan laqab va taxalluslar soni.",
       q: A.map(x => al(x, (pr(x).laqab || []).length + (pr(x).taxallus || []).length, "ta", [...(pr(x).taxallus || []), ...(pr(x).laqab || [])].map(l => l[0]).slice(0, 3).join(" · "))).filter(r => r.qiymat) },
-    { id: "kitob", nom: "Kitoblar", ik: "book-open", sar: "Eng ko'p asari keltirilgan allomalar", izoh: "Bazada nomi keltirilgan asarlar soni.",
-      q: A.map(x => al(x, asarSoni(x), "asar", (x.asar || "").replace(/,.*$/, ""))).filter(r => r.qiymat) },
-    { id: "shoir", nom: "Shoirlar", ik: "feather", sar: "Shoir va adiblar — asarlari soni bo'yicha", izoh: "Sohasi she'riyat, nasr yoki dramaturgiya bo'lgan ijodkorlar.",
-      q: A.filter(x => /she'r|shoir|nasr|dramaturg|doston|adabiyot/i.test(x.soha)).map(x => al(x, asarSoni(x) + (pr(x).taxallus || []).length * .01, "asar")) },
+    { id: "kitob", nom: "Kitoblar", ik: "book-open", sar: "Eng ko'p asar yozgan allomalar", izoh: "Manbalarda (Vikipediya, Ziyouz, qomuslar) keltirilgan asarlar soni; ko'pchiligi taxminiy.",
+      q: A.map(x => { const [n, iz] = asar(x); return al(x, n || 0, "asar", iz || (x.asar || "").replace(/,.*$/, "")); }).filter(r => r.qiymat) },
+    { id: "shoir", nom: "Shoirlar", ik: "feather", sar: "Shoir va adiblar — asarlari soni bo'yicha", izoh: "Sohasi she'riyat, nasr, dramaturgiya yoki hajv bo'lgan ijodkorlar; asarlar soni manbalardan.",
+      q: A.filter(x => /she'r|shoir|nasr|dramaturg|doston|adabiyot|hajv/i.test(x.soha)).map(x => { const [n, iz] = asar(x); return al(x, n || 0, "asar", iz || x.soha); }).filter(r => r.qiymat) },
     { id: "eski", nom: "Eng eski", ik: "history", sar: "Eng qadimgi allomalar", izoh: "Tug'ilgan yili bo'yicha (taxminiy sanalar ham hisobga olingan).", kichik: true,
-      q: Y.filter(o => o.tug).map(o => al(o.x, o.tug, "-yil")) },
+      q: Y2.filter(o => o.tug).map(o => al(o.x, o.tug, o.taxm ? "-yil (taxm.)" : "-yil")) },
     { id: "yangi", nom: "Eng yangi", ik: "sparkles", sar: "Eng yosh avlod allomalari", izoh: "Eng keyin tug'ilganlar.",
-      q: Y.filter(o => o.tug).map(o => al(o.x, o.tug, "-yil")) },
+      q: Y2.filter(o => o.tug).map(o => al(o.x, o.tug, "-yil")) },
     { id: "umr", nom: "Uzoq umr", ik: "sprout", sar: "Eng uzoq umr ko'rgan allomalar", izoh: "Tug'ilgan va vafot yillari ma'lum bo'lganlar.",
-      q: Y.filter(o => o.vaf).map(o => al(o.x, o.vaf - o.tug, "yosh")) },
+      q: Y2.filter(o => o.vaf && o.tug).map(o => al(o.x, o.vaf - o.tug, "yosh", `${o.taxm ? `taxm. ${o.tug}–${o.vaf}` : o.x.yil} · ${o.x.soha}`)) },
     { id: "til", nom: "Ko'p tilli", ik: "languages", sar: "Eng ko'p tilda ijod qilganlar", izoh: "Zullisonayn — bir necha tilda ijod qilgan allomalar.",
-      q: A.map(x => al(x, x.til.split(/,\s*/).length, "til", x.til)).filter(r => r.qiymat > 1) },
+      q: A.map(x => al(x, tillar(x).length, "til", tillar(x).join(", "))).filter(r => r.qiymat > 1) },
     { id: "qomus", nom: "Qomusiy olimlar", ik: "lightbulb", sar: "Eng ko'p sohada ijod qilganlar", izoh: "Sohalari soni — qomusiy (ensiklopedik) bilim egalari.",
-      q: A.map(x => al(x, x.soha.split(/,\s*/).length, "soha", x.soha)).filter(r => r.qiymat > 1) },
+      q: A.map(x => al(x, sohalar(x).length, "soha", sohalar(x).slice(0, 5).join(", ") + (sohalar(x).length > 5 ? " …" : ""))).filter(r => r.qiymat > 1) },
     { id: "qahramon", nom: "Qahramonlar", ik: "users", sar: "Qahramonlarining laqablari eng ko'p asarlar", izoh: "Asardagi qahramonlarga berilgan laqablar soni.",
       q: Object.entries(window.ASAR_LAQAB || {}).map(([k, v]) => { const a = A.find(x => norm(x.asar || "").includes(norm(k))); return { x: a, nom: k, qiymat: v.length, birlik: "laqab", izoh: (a ? a.ism + " · " : "") + v.map(l => l[0]).slice(0, 2).join(", "), href: a ? `#alloma/${idx(a)}` : "", kitob: true }; }) },
-    { id: "maqol", nom: "Maqollar", ik: "message-circle", sar: "Eng to'liq izohlangan maqol va iboralar", izoh: "Kelib chiqishi, misol, tarjimalar va turkiy muqobillar soni bo'yicha.",
-      q: MAQOLLAR.map((m, i) => ({ nom: m.matn, qiymat: ["kelib", "misol", "en", "soz", "ru", "enKelib", "turkiy", "enIzoh"].filter(k => m[k]).length, birlik: "/ 8", izoh: m.manosi, maqol: i, harf: "“" })) }
+    { id: "maqol", nom: "Maqollar", ik: "message-circle", sar: "Eng batafsil izohlangan maqol va iboralar", izoh: "Ma'nosi, kelib chiqishi, misol, tarjimalar va muqobillardagi so'zlar soni bo'yicha.",
+      q: MAQOLLAR.map((m, i) => ({ nom: m.matn, qiymat: ["manosi", "kelib", "misol", "en", "enIzoh", "enKelib", "ru", "turkiy"].map(k => [].concat(m[k] || []).join(" ")).join(" ").split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length, birlik: "so'z", izoh: m.manosi, maqol: i, harf: "“" })) }
   ].map(t => ({ ...t, q: [...t.q].sort((a, b) => (t.kichik ? a.qiymat - b.qiymat : b.qiymat - a.qiymat) || (b.x ? hajm(b.x) : 0) - (a.x ? hajm(a.x) : 0)) }));
 }
 // O'rinlar: teng natija — teng o'rin (1, 2, 2, 4 …)
 // O'rinlar ketma-ket; teng natijada Vikipediyadagi mashhurlik hal qiladi (hajm bo'lmasa — teng o'rin)
 const orinlar = q => { let o = 0; return q.map((r, i) => (i && r.qiymat === q[i - 1].qiymat && !(r.x && hajm(r.x)) ? o : (o = i + 1))); };
-const qiymatMatn = (r) => r.birlik === "-yil" ? `${r.qiymat}-yil` : `${Math.floor(r.qiymat)} ${r.birlik}`;
+const qiymatMatn = (r) => r.birlik.startsWith("-yil") ? `${r.qiymat}${r.birlik}` : `${Math.floor(r.qiymat)} ${r.birlik}`;
 function reytingYuz(r) {
   if (r.x) return portret(r.x);
   return `<span class="portret rt-belgi${r.kitob ? " kitobli" : ""}">${r.kitob ? ikon("book-open") : esc(r.harf || r.nom[0])}</span>`;
@@ -1409,7 +1427,7 @@ function reytingRoyxat(t) {
   const q = t.q.slice(0, 20), o = orinlar(q), max = Math.max(...q.map(r => r.qiymat)), min = Math.min(...q.map(r => r.qiymat));
   const ulush = r => t.kichik ? (max - r.qiymat) / Math.max(1, max - min) * 85 + 15 : r.qiymat / max * 100;
   const supa = [1, 0, 2].filter(i => q[i]).map(i => `<a class="rt-supa o${o[i]} j${i + 1}" ${rtAttr(q[i])}>
-      <span class="rt-toj">${o[i] === 1 ? ikon("crown") : o[i]}</span>${reytingYuz(q[i])}
+      <span class="rt-toj">${o[i] === 1 ? ikon("crown") : o[i]}</span>${o.filter(v => v === o[i]).length > 1 ? `<span class="rt-teng" title="Natijasi teng">teng</span>` : ""}${reytingYuz(q[i])}
       <b>${esc(q[i].nom)}</b><span class="rt-qiymat">${qiymatMatn(q[i])}</span><small>${esc(q[i].izoh)}</small>
       <span class="rt-pog"><em>${o[i]}</em></span></a>`).join("");
   return `<div class="rt-sar"><h2><i data-ik=${t.ik}></i> ${esc(t.sar)}</h2><p class="muted">${esc(t.izoh)} · ${t.q.length} ta ishtirokchi${HAJM && t.id !== "mashhur" && t.q[0]?.x ? " · teng natijada Vikipediyadagi mashhurlik hal qiladi" : ""}</p></div>
