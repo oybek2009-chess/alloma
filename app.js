@@ -1557,7 +1557,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
             <span class="uo-ism" aria-label="Oybek">${[..."Oybek"].map((h, i) => `<span style="--i:${i}" aria-hidden="true">${h}</span>`).join("")}</span>
             <svg class="uo-ism-chiziq" viewBox="0 0 120 12" aria-hidden="true"><path d="M4 8c20-6 40 4 60-1s34-5 52 1"/></svg></div>
           <div class="uo-muhr" aria-hidden="true" title="Muhrni bosing"><svg viewBox="0 0 100 100"><defs><path id="uoDoira" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
-            <text><textPath href="#uoDoira">USTOZ · MURABBIY · USTOZ · MURABBIY ·</textPath></text></svg><b>N.I.</b></div>
+            <text textLength="218" lengthAdjust="spacing"><textPath href="#uoDoira">USTOZ · MURABBIY · USTOZ · MURABBIY ·</textPath></text></svg><b>N.I.</b></div>
         </div>
       </div>`;
     document.body.appendChild(o);
