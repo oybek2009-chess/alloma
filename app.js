@@ -1468,45 +1468,152 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
   qator.setAttribute("role", "button");
   qator.setAttribute("tabindex", "0");
   qator.title = "Bosing — kichik syurpriz";
-  const HARFLAR = "AaBbDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvXxYyZzO'G'ShCh".replace(/'/g, "ʻ").match(/[A-Za-zʻ]ʻ?|Sh|Ch/g);
+  const HARFLAR = "A B D E F G H I J K L M N O P Q R S T U V X Y Z Oʻ Gʻ Sh Ch a b d e f g h i j k l m n o p q r s t u v x y z".split(" ");
+  const MAQOLLAR = [
+    "Ustoz — otangdek ulug'",
+    "Ustozing — ikkinchi otang",
+    "Ustoz ko'rgan shogird — yo'l ko'rgan yo'lovchi",
+    "Ilm — aql chirog'i, ustoz — uning yoquvchisi",
+    "Bir harf o'rgatganning haqi — ming yil xizmat",
+  ];
+  const RAHMAT_KEY = "alloma-ustoz-rahmat";
+
+  // O'zim chizgan naqshlar (offline ishlaydi, litsenziya muammosi yo'q)
+  const lola = `<svg viewBox="0 0 64 64" aria-hidden="true"><defs>
+      <linearGradient id="uoL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7aa2"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+      <linearGradient id="uoB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7bd389"/><stop offset="1" stop-color="#2e7d4f"/></linearGradient></defs>
+    <path d="M32 60V30" stroke="url(#uoB)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 50c-9-1-15-8-16-16 8 1 14 7 16 16z" fill="url(#uoB)"/>
+    <path d="M32 46c8-2 13-8 14-15-7 1-12 7-14 15z" fill="url(#uoB)" opacity=".85"/>
+    <path d="M32 32c-9 0-14-7-14-17l7 5 7-12 7 12 7-5c0 10-5 17-14 17z" fill="url(#uoL)"/>
+    <path d="M32 32c-4 0-6-6-6-13l6-11 6 11c0 7-2 13-6 13z" fill="#fff" opacity=".18"/></svg>`;
+  const burchak = `<svg viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <path d="M4 76V20Q4 4 20 4h56"/><path d="M12 76V26Q12 12 26 12h50" opacity=".55"/>
+    <path d="M22 22c10 0 16 6 16 16-10 0-16-6-16-16z"/><path d="M22 22c4 8 10 12 16 16" opacity=".6"/>
+    <circle cx="22" cy="22" r="3.2" fill="currentColor"/>
+    <path d="M44 12c4 3 8 3 12 0M12 44c3 4 3 8 0 12" opacity=".7"/></g></svg>`;
+  const yulduz = `<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2">
+    <rect x="45" y="45" width="110" height="110"/><rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)"/>
+    <circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="40"/>
+    <rect x="72" y="72" width="56" height="56" transform="rotate(22.5 100 100)"/><rect x="72" y="72" width="56" height="56" transform="rotate(67.5 100 100)"/></g></svg>`;
+
   const och = () => {
     if (document.querySelector(".ustoz-oyna")) return;
     const kam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const navoiy = ALLOMALAR.find(a => a.ism === "Alisher Navoiy");
+    const rahmat = +localStorage.getItem(RAHMAT_KEY) || 0;
     const o = document.createElement("div");
     o.className = "ustoz-oyna";
-    o.innerHTML = `<div class="uo-harflar" aria-hidden="true"></div>
+    o.innerHTML = `<div class="uo-orqa" aria-hidden="true"><span class="uo-yulduz">${yulduz}</span></div>
+      <div class="uo-harflar" aria-hidden="true"></div>
       <div class="uo-karta" role="dialog" aria-modal="true" aria-labelledby="uo-sar">
+        <span class="uo-bur b1">${burchak}</span><span class="uo-bur b2">${burchak}</span><span class="uo-bur b3">${burchak}</span><span class="uo-bur b4">${burchak}</span>
         <button class="uo-yop" aria-label="Yopish"><i data-ik=x></i></button>
-        <div class="uo-gul" aria-hidden="true">🌷</div>
-        <small>Ona tili va adabiyot ustozim</small>
+        <div class="uo-medal"><span class="uo-medal-naqsh">${yulduz}</span><span class="uo-lola">${lola}</span></div>
+        <div class="uo-lenta"><span>Ustozimga</span></div>
+        <small class="uo-kasb"><i data-ik=book-open></i> Ona tili va adabiyot o'qituvchisi</small>
         <h2 id="uo-sar">Nasiba Imamnazarova</h2>
-        <blockquote>Haq yo'linda kim senga bir harf o'qitmish ranj ila,<br>Aylamak bo'lmas ado oning haqin yuz ganj ila.<cite>— Alisher Navoiy</cite></blockquote>
-        <p>Har bir harfni, har bir so'zning qadrini o'rgatganingiz uchun rahmat. Bu saytdagi har bir alloma, har bir maqol — sizning darslaringizdan unib chiqqan bir nihol.</p>
-        <div class="uo-maqol">«Ustoz — otangdek ulug'»</div>
-        <span class="uo-imzo">Shogirdingiz — Oybek</span>
+        <svg class="uo-chiziq" viewBox="0 0 300 16" aria-hidden="true"><path d="M4 10 C 60 2, 110 14, 150 8 S 240 2, 296 9" /></svg>
+
+        <div class="uo-fazilat">
+          <div><i data-ik=book-open></i><b>Bilim</b><span>Har bir so'zning qadrini o'rgatgan</span></div>
+          <div><i data-ik=heart></i><b>Mehr</b><span>Har bir shogirdga e'tibor bergan</span></div>
+          <div><i data-ik=feather></i><b>Ilhom</b><span>Adabiyotga muhabbat uyg'otgan</span></div>
+        </div>
+
+        <figure class="uo-bayt">
+          <div class="uo-navoiy">${navoiy ? portret(navoiy) : ""}</div>
+          <blockquote><i data-ik=quote></i>Haq yo'linda kim senga bir harf o'qitmish ranj ila,<br>Aylamak bo'lmas ado oning haqin yuz ganj ila.</blockquote>
+          <figcaption>Alisher Navoiy</figcaption>
+        </figure>
+
+        <p class="uo-matn">Har bir harfni, har bir so'zning qadrini o'rgatganingiz uchun rahmat. Bu saytdagi har bir alloma, har bir maqol — sizning darslaringizdan unib chiqqan bir nihol.</p>
+
+        <div class="uo-maqol" aria-live="polite"><span>«${MAQOLLAR[0]}»</span></div>
+        <div class="uo-nuqtalar">${MAQOLLAR.map((_, i) => `<button data-uo-m="${i}" class="${i ? "" : "on"}" aria-label="${i + 1}-maqol"></button>`).join("")}</div>
+
+        <div class="uo-past">
+          <button class="uo-rahmat"><i data-ik=heart></i> Rahmat aytish <em>${rahmat || ""}</em></button>
+          <div class="uo-imzo"><small>Shogirdingiz</small>
+            <svg viewBox="0 0 160 50" aria-label="Oybek"><text x="6" y="36">Oybek</text></svg></div>
+          <div class="uo-muhr" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="uoDoira" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
+            <text><textPath href="#uoDoira">USTOZ · MURABBIY · USTOZ · MURABBIY ·</textPath></text></svg><b>N.I.</b></div>
+        </div>
       </div>`;
     document.body.appendChild(o);
     const r = qator.getBoundingClientRect();
     o.style.setProperty("--x", (r.left + r.width / 2) + "px");
     o.style.setProperty("--y", (r.top + r.height / 2) + "px");
+
     if (!kam) {
       const joy = o.querySelector(".uo-harflar");
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 46; i++) {
         const h = document.createElement("span");
-        h.textContent = i % 7 === 0 ? "🌷" : HARFLAR[Math.floor(Math.random() * HARFLAR.length)];
+        if (i % 6 === 0) { h.innerHTML = lola; h.className = "gul"; }
+        else if (i % 5 === 0) { h.textContent = "✦"; h.className = "uchqun"; }
+        else h.textContent = HARFLAR[Math.floor(Math.random() * HARFLAR.length)];
         h.style.left = Math.random() * 100 + "%";
         h.style.fontSize = (14 + Math.random() * 26) + "px";
-        h.style.animationDelay = (Math.random() * 2.4) + "s";
-        h.style.animationDuration = (4 + Math.random() * 4) + "s";
-        h.style.setProperty("--siljish", (Math.random() * 120 - 60) + "px");
+        h.style.animationDelay = (Math.random() * 3) + "s";
+        h.style.animationDuration = (5 + Math.random() * 5) + "s";
+        h.style.setProperty("--siljish", (Math.random() * 140 - 70) + "px");
         joy.appendChild(h);
       }
     }
+
+    // Maqollar almashib turadi
+    let mi = 0;
+    const maqolEl = o.querySelector(".uo-maqol span");
+    const korsat = i => {
+      mi = (i + MAQOLLAR.length) % MAQOLLAR.length;
+      maqolEl.classList.add("ket");
+      setTimeout(() => { maqolEl.textContent = `«${MAQOLLAR[mi]}»`; maqolEl.classList.remove("ket"); }, 280);
+      o.querySelectorAll("[data-uo-m]").forEach((b, j) => b.classList.toggle("on", j === mi));
+    };
+    let taymer = kam ? 0 : setInterval(() => korsat(mi + 1), 4200);
+
+    // Rahmat tugmasi — yurakchalar otilib chiqadi
+    const rBtn = o.querySelector(".uo-rahmat");
+    rBtn.addEventListener("click", () => {
+      const n = (+localStorage.getItem(RAHMAT_KEY) || 0) + 1;
+      localStorage.setItem(RAHMAT_KEY, n);
+      rBtn.querySelector("em").textContent = n;
+      rBtn.classList.remove("urildi"); void rBtn.offsetWidth; rBtn.classList.add("urildi");
+      if (kam) return;
+      const b = rBtn.getBoundingClientRect();
+      for (let i = 0; i < 14; i++) {
+        const y = document.createElement("span");
+        y.className = "uo-yurak";
+        y.textContent = ["❤", "🌷", "✦"][i % 3];
+        y.style.left = b.left + b.width / 2 + "px";
+        y.style.top = b.top + b.height / 2 + "px";
+        const bur = Math.random() * Math.PI * 2, mas = 50 + Math.random() * 90;
+        y.style.setProperty("--dx", Math.cos(bur) * mas + "px");
+        y.style.setProperty("--dy", Math.sin(bur) * mas - 60 + "px");
+        o.appendChild(y);
+        setTimeout(() => y.remove(), 1200);
+      }
+    });
+
     requestAnimationFrame(() => o.classList.add("ochiq"));
-    const yop = () => { o.classList.remove("ochiq"); o.classList.add("yopilmoqda"); setTimeout(() => o.remove(), 450); removeEventListener("keydown", tugma); qator.focus({ preventScroll: true }); };
-    const tugma = e => { if (e.key === "Escape") yop(); };
+    const yop = () => {
+      clearInterval(taymer);
+      o.classList.remove("ochiq"); o.classList.add("yopilmoqda");
+      setTimeout(() => o.remove(), 450);
+      removeEventListener("keydown", tugma);
+      qator.focus({ preventScroll: true });
+    };
+    const tugma = e => {
+      if (e.key === "Escape") yop();
+      else if (e.key === "ArrowRight") { clearInterval(taymer); korsat(mi + 1); }
+      else if (e.key === "ArrowLeft") { clearInterval(taymer); korsat(mi - 1); }
+    };
     addEventListener("keydown", tugma);
-    o.addEventListener("click", e => { if (e.target === o || e.target.closest(".uo-yop")) yop(); });
+    o.addEventListener("click", e => {
+      const m = e.target.closest("[data-uo-m]");
+      if (m) { clearInterval(taymer); korsat(+m.dataset.uoM); return; }
+      if (e.target === o || e.target.classList.contains("uo-orqa") || e.target.closest(".uo-yop")) yop();
+    });
     o.querySelector(".uo-yop").focus({ preventScroll: true });
   };
   qator.addEventListener("click", och);
