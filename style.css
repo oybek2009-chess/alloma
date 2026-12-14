@@ -1388,4 +1388,36 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
   .uo-chiziq path, .uo-imzo text { animation: none; stroke-dashoffset: 0; fill: var(--oltin2); }
   .uo-fazilat > div { animation: none; opacity: 1; transform: none; }
 }
+
+/* --- Mayda detallar --- */
+html.uo-qulf, html.uo-qulf body { overflow: hidden; }
+body:has(.ustoz-oyna) #xabar { z-index: 10001; }
+.f-past .f-ustoz::before { content: "🌷"; margin-right: 6px; font-style: normal; display: inline-block; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+.f-past .f-ustoz:hover::before { transform: rotate(-14deg) scale(1.25); }
+.ustoz-oyna { perspective: 1400px; }
+.ustoz-oyna.ochiq .uo-karta { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.ustoz-oyna.ochiq.tayyor .uo-karta { transition: transform .25s ease-out, opacity .35s; }
+.uo-karta::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; background: radial-gradient(420px circle at var(--nx, 50%) var(--ny, 0%), #ffe7a814, transparent 60%); }
+.uo-karta > * { position: relative; }
+.uo-karta > .uo-bur, .uo-karta > .uo-yop, .uo-karta > .uo-medal { position: absolute; }
+.uo-medal { cursor: pointer; transition: box-shadow .3s; }
+.uo-medal:hover { box-shadow: 0 0 0 5px #0c1730, 0 0 0 6px #e6b43c99, 0 10px 30px #000a, 0 0 60px #e6b43c77; }
+.uo-medal.gulla .uo-lola { animation: uo-gulla .9s cubic-bezier(.3,1.5,.5,1); }
+@keyframes uo-gulla { 0% { transform: scale(1); } 35% { transform: scale(1.35) rotate(-12deg); } 65% { transform: scale(.92) rotate(8deg); } 100% { transform: scale(1); } }
+.uo-fazilat > div:hover svg { animation: uo-sakra .5s; }
+@keyframes uo-sakra { 40% { transform: translateY(-5px) scale(1.15); } }
+.uo-nuqtalar button { position: relative; overflow: hidden; }
+.uo-nuqtalar button.on { background: #e6b43c55; }
+.uo-nuqtalar button i { position: absolute; inset: 0; background: var(--oltin); transform-origin: left; transform: scaleX(0); }
+.uo-nuqtalar button.on i { animation: uo-vaqt 4.2s linear forwards; }
+.ustoz-oyna.pauza .uo-nuqtalar button.on i { animation-play-state: paused; }
+@keyframes uo-vaqt { to { transform: scaleX(1); } }
+.uo-maqol { cursor: grab; user-select: none; }
+.uo-rahmat:active { transform: scale(.95); }
+.uo-bayt .portret { transition: transform .4s; }
+.uo-bayt:hover .portret { transform: scale(1.08) rotate(-3deg); }
+.uo-karta ::selection { background: #e6b43c55; color: #fff; }
+.uo-yop:focus-visible, .uo-rahmat:focus-visible, .uo-nuqtalar button:focus-visible { outline: 2px solid var(--oltin2); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .uo-nuqtalar button.on i { animation: none; transform: scaleX(1); } .ustoz-oyna.ochiq .uo-karta { transform: none; } }
+
 .uo-navoiy .portret img { object-fit: cover; object-position: 50% 8%; }

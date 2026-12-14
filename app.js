@@ -1509,7 +1509,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       <div class="uo-karta" role="dialog" aria-modal="true" aria-labelledby="uo-sar">
         <span class="uo-bur b1">${burchak}</span><span class="uo-bur b2">${burchak}</span><span class="uo-bur b3">${burchak}</span><span class="uo-bur b4">${burchak}</span>
         <button class="uo-yop" aria-label="Yopish"><i data-ik=x></i></button>
-        <div class="uo-medal"><span class="uo-medal-naqsh">${yulduz}</span><span class="uo-lola">${lola}</span></div>
+        <div class="uo-medal" title="Lolani bosing"><span class="uo-medal-naqsh">${yulduz}</span><span class="uo-lola">${lola}</span></div>
         <div class="uo-lenta"><span>Ustozimga</span></div>
         <small class="uo-kasb"><i data-ik=book-open></i> Ona tili va adabiyot o'qituvchisi</small>
         <h2 id="uo-sar">Nasiba Imamnazarova</h2>
@@ -1530,7 +1530,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
         <p class="uo-matn">Har bir harfni, har bir so'zning qadrini o'rgatganingiz uchun rahmat. Bu saytdagi har bir alloma, har bir maqol — sizning darslaringizdan unib chiqqan bir nihol.</p>
 
         <div class="uo-maqol" aria-live="polite"><span>«${MAQOLLAR[0]}»</span></div>
-        <div class="uo-nuqtalar">${MAQOLLAR.map((_, i) => `<button data-uo-m="${i}" class="${i ? "" : "on"}" aria-label="${i + 1}-maqol"></button>`).join("")}</div>
+        <div class="uo-nuqtalar">${MAQOLLAR.map((_, i) => `<button data-uo-m="${i}" class="${i ? "" : "on"}" aria-label="${i + 1}-maqol"><i></i></button>`).join("")}</div>
 
         <div class="uo-past">
           <button class="uo-rahmat"><i data-ik=heart></i> Rahmat aytish <em>${rahmat || ""}</em></button>
@@ -1568,7 +1568,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       mi = (i + MAQOLLAR.length) % MAQOLLAR.length;
       maqolEl.classList.add("ket");
       setTimeout(() => { maqolEl.textContent = `«${MAQOLLAR[mi]}»`; maqolEl.classList.remove("ket"); }, 280);
-      o.querySelectorAll("[data-uo-m]").forEach((b, j) => b.classList.toggle("on", j === mi));
+      o.querySelectorAll("[data-uo-m]").forEach((b, j) => { b.classList.remove("on"); if (j === mi) { void b.offsetWidth; b.classList.add("on"); } });
     };
     let taymer = kam ? 0 : setInterval(() => korsat(mi + 1), 4200);
 
@@ -1579,6 +1579,8 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       localStorage.setItem(RAHMAT_KEY, n);
       rBtn.querySelector("em").textContent = n;
       rBtn.classList.remove("urildi"); void rBtn.offsetWidth; rBtn.classList.add("urildi");
+      const BOSQICH = { 1: "Birinchi rahmat — eng qadrlisi", 5: "5 marta rahmat! Ustozingiz faxrlanadi", 10: "10 ta rahmat — chin shogird!", 25: "25 ta rahmat — mehringiz cheksiz", 50: "50 ta! Bu — ustozga munosib hurmat", 100: "100 ta rahmat! Haqiqiy minnatdor shogird" };
+      if (BOSQICH[n]) xabar(BOSQICH[n], "heart");
       if (kam) return;
       const b = rBtn.getBoundingClientRect();
       for (let i = 0; i < 14; i++) {
@@ -1595,9 +1597,41 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       }
     });
 
+    // Orqadagi sahifa aylanmasin
+    document.documentElement.classList.add("uo-qulf");
+
+    // Maqollar: sichqoncha ustida — pauza, telefonda — surish
+    const qayta = () => { clearInterval(taymer); if (!kam) taymer = setInterval(() => korsat(mi + 1), 4200); o.classList.remove("pauza"); };
+    const mBlok = o.querySelector(".uo-maqol");
+    mBlok.addEventListener("mouseenter", () => { clearInterval(taymer); o.classList.add("pauza"); });
+    mBlok.addEventListener("mouseleave", qayta);
+    let sx = null;
+    mBlok.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+    mBlok.addEventListener("touchend", e => { if (sx === null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) { korsat(mi + (d < 0 ? 1 : -1)); qayta(); } });
+
+    // Kartaning yengil 3D egilishi va nur aksi (faqat sichqoncha bilan)
+    const karta = o.querySelector(".uo-karta");
+    if (!kam && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      karta.addEventListener("pointermove", e => {
+        const b = karta.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
+        karta.style.setProperty("--rx", ((0.5 - py) * 5).toFixed(2) + "deg");
+        karta.style.setProperty("--ry", ((px - 0.5) * 6).toFixed(2) + "deg");
+        karta.style.setProperty("--nx", (px * 100).toFixed(1) + "%");
+        karta.style.setProperty("--ny", (py * 100).toFixed(1) + "%");
+      });
+      karta.addEventListener("pointerleave", () => { karta.style.setProperty("--rx", "0deg"); karta.style.setProperty("--ry", "0deg"); });
+    }
+
+    // Lola gullaydi
+    o.querySelector(".uo-medal").addEventListener("click", e => {
+      const m = e.currentTarget; m.classList.remove("gulla"); void m.offsetWidth; m.classList.add("gulla");
+    });
+
     requestAnimationFrame(() => o.classList.add("ochiq"));
+    setTimeout(() => o.classList.add("tayyor"), 700);
     const yop = () => {
       clearInterval(taymer);
+      document.documentElement.classList.remove("uo-qulf");
       o.classList.remove("ochiq"); o.classList.add("yopilmoqda");
       setTimeout(() => o.remove(), 450);
       removeEventListener("keydown", tugma);
@@ -1605,17 +1639,29 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
     };
     const tugma = e => {
       if (e.key === "Escape") yop();
-      else if (e.key === "ArrowRight") { clearInterval(taymer); korsat(mi + 1); }
-      else if (e.key === "ArrowLeft") { clearInterval(taymer); korsat(mi - 1); }
+      else if (e.key === "Tab") {
+        const f = [...karta.querySelectorAll("button")]; const bir = f[0], ox = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === bir) { e.preventDefault(); ox.focus(); }
+        else if (!e.shiftKey && document.activeElement === ox) { e.preventDefault(); bir.focus(); }
+        else if (!karta.contains(document.activeElement)) { e.preventDefault(); bir.focus(); }
+      }
+      else if (e.key === "ArrowRight") { korsat(mi + 1); qayta(); }
+      else if (e.key === "ArrowLeft") { korsat(mi - 1); qayta(); }
     };
     addEventListener("keydown", tugma);
     o.addEventListener("click", e => {
       const m = e.target.closest("[data-uo-m]");
-      if (m) { clearInterval(taymer); korsat(+m.dataset.uoM); return; }
+      if (m) { korsat(+m.dataset.uoM); qayta(); return; }
       if (e.target === o || e.target.classList.contains("uo-orqa") || e.target.closest(".uo-yop")) yop();
     });
     o.querySelector(".uo-yop").focus({ preventScroll: true });
   };
   qator.addEventListener("click", och);
+  let yozuv = "";
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.target.closest?.("input, textarea, [contenteditable]")) return;
+    yozuv = (yozuv + e.key.toLowerCase()).slice(-5);
+    if (yozuv === "ustoz") { yozuv = ""; och(); }
+  });
   qator.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); och(); } });
 })();
