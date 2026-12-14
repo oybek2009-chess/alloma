@@ -1525,6 +1525,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
           <div class="uo-navoiy">${navoiy ? portret(navoiy) : ""}</div>
           <blockquote><i data-ik=quote></i>Haq yo'linda kim senga bir harf o'qitmish ranj ila,<br>Aylamak bo'lmas ado oning haqin yuz ganj ila.</blockquote>
           <figcaption>Alisher Navoiy</figcaption>
+          <button class="uo-nusxa" title="Baytni nusxalash" aria-label="Baytni nusxalash"><i data-ik=copy></i></button>
         </figure>
 
         <p class="uo-matn">Har bir harfni, har bir so'zning qadrini o'rgatganingiz uchun rahmat. Bu saytdagi har bir alloma, har bir maqol — sizning darslaringizdan unib chiqqan bir nihol.</p>
@@ -1533,10 +1534,11 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
         <div class="uo-nuqtalar">${MAQOLLAR.map((_, i) => `<button data-uo-m="${i}" class="${i ? "" : "on"}" aria-label="${i + 1}-maqol"><i></i></button>`).join("")}</div>
 
         <div class="uo-past">
-          <button class="uo-rahmat"><i data-ik=heart></i> Rahmat aytish <em>${rahmat || ""}</em></button>
+          <button class="uo-rahmat" title="Ustozga rahmat ayting — sanoq shu qurilmada saqlanadi"><i data-ik=heart></i> Rahmat aytish <em>${rahmat || ""}</em></button>
           <div class="uo-imzo"><small>Shogirdingiz</small>
-            <svg viewBox="0 0 160 50" aria-label="Oybek"><text x="6" y="36">Oybek</text></svg></div>
-          <div class="uo-muhr" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="uoDoira" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
+            <span class="uo-ism" aria-label="Oybek">${[..."Oybek"].map((h, i) => `<span style="--i:${i}" aria-hidden="true">${h}</span>`).join("")}</span>
+            <svg class="uo-ism-chiziq" viewBox="0 0 120 12" aria-hidden="true"><path d="M4 8c20-6 40 4 60-1s34-5 52 1"/></svg></div>
+          <div class="uo-muhr" aria-hidden="true" title="Muhrni bosing"><svg viewBox="0 0 100 100"><defs><path id="uoDoira" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
             <text><textPath href="#uoDoira">USTOZ · MURABBIY · USTOZ · MURABBIY ·</textPath></text></svg><b>N.I.</b></div>
         </div>
       </div>`;
@@ -1581,6 +1583,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       rBtn.classList.remove("urildi"); void rBtn.offsetWidth; rBtn.classList.add("urildi");
       const BOSQICH = { 1: "Birinchi rahmat — eng qadrlisi", 5: "5 marta rahmat! Ustozingiz faxrlanadi", 10: "10 ta rahmat — chin shogird!", 25: "25 ta rahmat — mehringiz cheksiz", 50: "50 ta! Bu — ustozga munosib hurmat", 100: "100 ta rahmat! Haqiqiy minnatdor shogird" };
       if (BOSQICH[n]) xabar(BOSQICH[n], "heart");
+      navigator.vibrate?.(n in BOSQICH ? [20, 40, 20] : 12);
       if (kam) return;
       const b = rBtn.getBoundingClientRect();
       for (let i = 0; i < 14; i++) {
@@ -1622,6 +1625,17 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
       karta.addEventListener("pointerleave", () => { karta.style.setProperty("--rx", "0deg"); karta.style.setProperty("--ry", "0deg"); });
     }
 
+    o.querySelector(".uo-nusxa").addEventListener("click", () =>
+      nusxala("Haq yo'linda kim senga bir harf o'qitmish ranj ila,\nAylamak bo'lmas ado oning haqin yuz ganj ila.\n— Alisher Navoiy", "Bayt nusxalandi"));
+    o.querySelector(".uo-muhr").addEventListener("click", e => {
+      const m = e.currentTarget; m.classList.remove("bos"); void m.offsetWidth; m.classList.add("bos");
+      navigator.vibrate?.(15);
+    });
+    // Telefonda «orqaga» tugmasi oynani yopsin
+    history.pushState({ ustoz: 1 }, "");
+    const orqaga = () => yop(true);
+    addEventListener("popstate", orqaga);
+
     // Lola gullaydi
     o.querySelector(".uo-medal").addEventListener("click", e => {
       const m = e.currentTarget; m.classList.remove("gulla"); void m.offsetWidth; m.classList.add("gulla");
@@ -1629,7 +1643,10 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 
     requestAnimationFrame(() => o.classList.add("ochiq"));
     setTimeout(() => o.classList.add("tayyor"), 700);
-    const yop = () => {
+    const yop = (tarixdan) => {
+      if (o.classList.contains("yopilmoqda")) return;
+      removeEventListener("popstate", orqaga);
+      if (tarixdan !== true && history.state?.ustoz) history.back();
       clearInterval(taymer);
       document.documentElement.classList.remove("uo-qulf");
       o.classList.remove("ochiq"); o.classList.add("yopilmoqda");

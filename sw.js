@@ -1,5 +1,5 @@
 // Offline ishlash: ilova fayllarini qurilmada saqlab qo'yadi. Fayllar o'zgarsa, versiyani oshiring.
-const CACHE = "aloma-v29";
+const CACHE = "aloma-v30";
 const RASM = "aloma-rasmlar";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "allomalar.js", "profil.js", "wiki.js", "icons.js", "fonlar.js", "fon/bosh.jpg", "fon/allomalar.jpg", "fon/ismlar.jpg", "fon/maqollar.jpg", "fon/ilk.jpg", "fon/temur.jpg", "fon/xonlik.jpg", "fon/jadid.jpg", "fon/xx.jpg", "fon/yangi.jpg", "manifest.json", "icon.svg", "icons/telegram.svg", "icons/gmail.svg", "icons/telefon.svg"];
 

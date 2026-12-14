@@ -1354,9 +1354,11 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
 @keyframes uo-ur { 30% { transform: scale(1.5); } 60% { transform: scale(.9); } }
 .uo-imzo { display: grid; justify-items: center; }
 .uo-imzo small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #8fa0b8; }
-.uo-imzo svg { width: 120px; height: 38px; }
-.uo-imzo text { font: italic 700 34px "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive; fill: transparent; stroke: var(--oltin2); stroke-width: .9; stroke-dasharray: 400; stroke-dashoffset: 400; animation: uo-imzo 2.4s 1.1s ease-out forwards; }
-@keyframes uo-imzo { 70% { fill: transparent; } to { stroke-dashoffset: 0; fill: var(--oltin2); } }
+.uo-ism { display: flex; font: italic 700 26px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .02em; color: var(--oltin2); text-shadow: 0 0 18px #e6b43c55; }
+.uo-ism span { display: inline-block; opacity: 0; transform: translateY(6px); animation: uo-harf .45s calc(1.2s + var(--i) * .12s) ease-out forwards; }
+@keyframes uo-harf { to { opacity: 1; transform: none; } }
+.uo-ism-chiziq { width: 92px; height: 10px; margin-top: -2px; }
+.uo-ism-chiziq path { fill: none; stroke: var(--oltin); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; animation: uo-chiz .8s 1.9s ease-out forwards; }
 .uo-muhr { position: relative; width: 74px; height: 74px; flex: none; display: grid; place-items: center; border-radius: 50%; color: #ffd9c2;
   background: radial-gradient(circle at 35% 30%, #d2453f, #8e1d1d 70%); box-shadow: inset 0 0 0 3px #ffffff22, 0 6px 16px #0009; transform: rotate(-12deg) scale(0); animation: uo-muhr .5s 1.6s cubic-bezier(.3,1.6,.5,1) forwards; }
 .uo-muhr svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: uo-aylan 24s linear infinite; }
@@ -1385,7 +1387,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
   .uo-karta, .ustoz-oyna { transition: opacity .2s; } .uo-karta { transform: none; }
   .uo-lola, .uo-karta::after, .uo-yulduz, .uo-medal-naqsh, .uo-muhr svg, .uo-karta h2 { animation: none; }
   .uo-muhr { transform: rotate(-12deg); animation: none; }
-  .uo-chiziq path, .uo-imzo text { animation: none; stroke-dashoffset: 0; fill: var(--oltin2); }
+  .uo-chiziq path, .uo-ism-chiziq path { animation: none; stroke-dashoffset: 0; } .uo-ism span { animation: none; opacity: 1; transform: none; }
   .uo-fazilat > div { animation: none; opacity: 1; transform: none; }
 }
 
@@ -1419,5 +1421,15 @@ body:has(.ustoz-oyna) #xabar { z-index: 10001; }
 .uo-karta ::selection { background: #e6b43c55; color: #fff; }
 .uo-yop:focus-visible, .uo-rahmat:focus-visible, .uo-nuqtalar button:focus-visible { outline: 2px solid var(--oltin2); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .uo-nuqtalar button.on i { animation: none; transform: scaleX(1); } .ustoz-oyna.ochiq .uo-karta { transform: none; } }
+
+.uo-bayt { padding-right: 44px; }
+.uo-nusxa { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 9px; border: 1px solid #e6b43c33; background: #0b152899; color: #c9b58a; cursor: pointer; display: grid; place-items: center; opacity: .55; transition: opacity .2s, background .2s, color .2s; }
+.uo-bayt:hover .uo-nusxa, .uo-nusxa:focus-visible { opacity: 1; }
+.uo-nusxa:hover { background: #e6b43c22; color: var(--oltin2); }
+.uo-nusxa svg { width: 15px; height: 15px; }
+.uo-muhr { cursor: pointer; }
+.uo-muhr.bos { animation: uo-bos .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes uo-bos { 0% { transform: rotate(-12deg) scale(1); } 40% { transform: rotate(-4deg) scale(.82); box-shadow: inset 0 0 0 3px #ffffff22, 0 2px 4px #0009; } 100% { transform: rotate(-12deg) scale(1); } }
+@media (max-width: 520px) { .uo-bayt { padding-right: 16px; padding-top: 18px; } .uo-ism { font-size: 23px; } }
 
 .uo-navoiy .portret img { object-fit: cover; object-position: 50% 8%; }
