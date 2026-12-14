@@ -1017,7 +1017,7 @@ function asarLaqablariHTML(nom, x) {
   const l = k ? ASAR_LAQAB[k] : [];
   return `<section class="asar-laqab"><h4><i data-ik=tag></i> Asardagi laqablar va ma'nolari${l.length ? " · " + l.length : ""}</h4>
     ${l.length ? `<div class="laqablar">${l.map(([q, m, kim]) => `<div class="laqab-k"><b>«${esc(q)}»</b><span class="kim"><i data-ik=user></i> ${esc(kim)}</span><p>${esc(m)}</p></div>`).join("")}</div>
-      <div class="manba">Laqablar maktab adabiyoti darsliklari asosida tayyorlangan; xato ko'rsangiz, xabar bering.</div>`
+      <div class="manba">Laqablar asar matni (Ziyouz), Vikipediya va adabiy tahlillar asosida tekshirilgan; xato ko'rsangiz, xabar bering.</div>`
     : `<div class="bo">Bu asardagi laqablar hali kiritilmagan. Bilsangiz, <a href="https://t.me/x3_stone" target="_blank" rel="noopener">Telegram orqali yuboring</a> — qo'shib qo'yamiz.</div>`}
     <div id="asar-qahramon"></div></section>`;
 }
@@ -1408,7 +1408,7 @@ function reytingTurlari() {
     { id: "qomus", nom: "Qomusiy olimlar", ik: "lightbulb", sar: "Eng ko'p sohada ijod qilganlar", izoh: "Sohalari soni — qomusiy (ensiklopedik) bilim egalari.",
       q: A.map(x => al(x, sohalar(x).length, "soha", sohalar(x).slice(0, 5).join(", ") + (sohalar(x).length > 5 ? " …" : ""))).filter(r => r.qiymat > 1) },
     { id: "qahramon", nom: "Qahramonlar", ik: "users", sar: "Qahramonlarining laqablari eng ko'p asarlar", izoh: "Asardagi qahramonlarga berilgan laqablar soni.",
-      q: Object.entries(window.ASAR_LAQAB || {}).map(([k, v]) => { const a = A.find(x => norm(x.asar || "").includes(norm(k))); return { x: a, nom: k, qiymat: v.length, birlik: "laqab", izoh: (a ? a.ism + " · " : "") + v.map(l => l[0]).slice(0, 2).join(", "), href: a ? `#alloma/${idx(a)}` : "", kitob: true, hajmsiz: true }; }) },
+      q: Object.entries(window.ASAR_LAQAB || {}).map(([k, v]) => { const mu = (window.ASAR_MUALLIF || {})[k]; const a = (mu && A.find(x => x.ism === mu)) || A.find(x => norm(x.asar || "").includes(norm(k))); return { x: a, nom: k, qiymat: v.length, birlik: "laqab", izoh: (a ? a.ism : mu || "xalq og'zaki ijodi") + " · " + v.map(l => l[0]).slice(0, 3).join(", ") + (v.length > 3 ? " …" : ""), href: a ? `#alloma/${idx(a)}` : "", kitob: true, hajmsiz: true }; }) },
     { id: "maqol", nom: "Maqollar", ik: "message-circle", sar: "Eng batafsil izohlangan maqol va iboralar", izoh: "Ma'nosi, kelib chiqishi, misol, tarjimalar va muqobillardagi so'zlar soni bo'yicha.",
       q: MAQOLLAR.map((m, i) => ({ nom: m.matn, qiymat: ["manosi", "kelib", "misol", "en", "enIzoh", "enKelib", "ru", "turkiy"].map(k => [].concat(m[k] || []).join(" ")).join(" ").split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length, birlik: "so'z", izoh: m.manosi, maqol: i, harf: "“" })) }
   ].map(t => ({ ...t, q: [...t.q].sort((a, b) => (t.kichik ? a.qiymat - b.qiymat : b.qiymat - a.qiymat) || (b.x && !b.hajmsiz ? hajm(b.x) : 0) - (a.x && !a.hajmsiz ? hajm(a.x) : 0) || String(a.nom).localeCompare(b.nom)) }));

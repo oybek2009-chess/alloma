@@ -254,26 +254,153 @@ window.MAQOLLAR = [
 ];
 
 // Asarlardagi laqablar va ularning ma'nolari: [laqab, ma'nosi, kimning laqabi]
-// Faqat ishonchli, maktab adabiyoti darsliklarida o'rganiladigan asarlardan. Mutaxassis tekshiruvi tavsiya etiladi.
+// Asar matnlari (Ziyouz, Vikimanba), Vikipediya va adabiy tahlillar asosida tekshirilgan.
 window.ASAR_LAQAB = {
   "O'tkan kunlar": [
-    ["Yusufbek hoji", "«Hoji» — Makkaga haj ziyoratini qilgan kishiga beriladigan hurmat unvoni; ismga qo'shilib laqabga aylangan.", "Otabekning otasi"],
-    ["Mirzakarim qutidor", "«Qutidor» — kasbga bog'liq laqab: mol-mulk, savdo ishlari bilan shug'ullanuvchi badavlat kishi.", "Kumushning otasi"]
+    ["Yusufbek hoji","«Hoji» — Makkaga borib haj qilgan kishiga beriladigan hurmat unvoni; Yusufbek hajga borgani uchun shunday ataladi.","Otabekning otasi, Toshkentning obro'li kishisi"],
+    ["Mirzakarim qutidor","«Qutidor» — qand, choy kabi mollar saqlanadigan quti (ombor) bilan savdo qiluvchi; kasbiga ko'ra shunday ataladi.","Kumushning otasi, marg'ilonlik savdogar"],
+    ["Ziyo shohichi","«Shohichi» — shoyi (shohi) mato bilan savdo qiluvchi; kasbidan olingan laqab.","Marg'ilonlik savdogar, Otabek mehmon bo'lgan uy egasi"],
+    ["Akram hoji","«Hoji» — haj qilgan kishi unvoni.","Andijonlik savdogar, Yusufbek hojining tanishi"],
+    ["O'zbek oyim","«Oyim» — hurmatli, o'ziga to'q xonadon bekasiga qo'shib aytiladigan izzat so'zi.","Otabekning onasi"],
+    ["Oftob oyim","«Oyim» — badavlat xonadon bekasiga hurmat bilan qo'shiladigan so'z.","Kumushning onasi, qutidorning xotini"],
+    ["Usta Olim","«Usta» — hunarmand, kasb ustasi; hunari tufayli shunday ataladi.","Marg'ilonlik hunarmand"],
+    ["Bek oshiq","Hasanali Otabekning tushida she'r o'qiganini eshitib, uni hazil bilan «oshiq bek» deb ataydi.","Otabek (Hasanali qo'ygan hazil laqab)"]
   ],
   "Mehrobdan chayon": [
-    ["Solih maxdum", "«Maxdum» — xizmat qilinadigan, ulug' zot; asosan domla, shayx avlodiga aytilgan. Romanda kinoya bilan ishlatilgan.", "Ra'noning otasi, eski maktab domlasi"]
+    ["Solih maxdum","«Maxdum» — xizmat qilinadigan, e'tiborli ulamo yoki eshon avlodidan bo'lgan kishi unvoni; maktabdor domla bo'lgani uchun shunday ataladi.","Ra'noning otasi, maktabdor domla, Anvarning tarbiyachisi"],
+    ["Mulla Abdurahmon","«Mulla» — diniy ilm olgan kishi unvoni; mahalla imomi bo'lgani uchun shunday ataladi (asar nomidagi «mehrobdagi chayon» ham shu).","Mahalla imomi, salbiy obraz"],
+    ["Salim boyoqchi","«Boyoqchi» — gazlamani bo'yovchi hunarmand; kasbidan olingan laqab.","Anvarning marhum otasi"],
+    ["Nigor oyim","«Oyim» — xonadon bekasiga hurmat bilan qo'shiladigan so'z.","Solih maxdumning xotini, Ra'noning onasi"],
+    ["Xudoyorxon","«Xon» — hukmdor unvoni; Qo'qon taxtida o'tirgani uchun.","Qo'qon xoni"]
+  ],
+  "Obid ketmon": [
+    ["Obid ketmon","«Ketmon» — dehqonning asosiy mehnat quroli; tinmay ketmon chopadigan mehnatkash dehqon bo'lgani uchun shu laqab bilan ataladi.","Qissaning bosh qahramoni, mehnatkash dehqon"],
+    ["Xatib domla","«Xatib» — masjidda xutba o'quvchi, «domla» — diniy ilm egasi; vazifasiga ko'ra shunday ataladi.","Qissadagi kulgili ruhoniy obraz"],
+    ["Mulla Muhsin","«Mulla» — eski maktab yoki madrasada o'qigan, savodli kishi unvoni.","Qissadagi kulgili obrazlardan biri"]
   ],
   "Kecha va kunduz": [
-    ["Razzoq so'fi", "«So'fi» — taqvodor, namoz va ibodatga berilgan kishi. Romanda tashqi taqvo ortidagi qattiqqo'llik ko'rsatilgan.", "Zebining otasi"],
-    ["Akbarali mingboshi", "«Mingboshi» — ming xonadonli hudud boshlig'i (amaldor lavozimi), ismga qo'shilib laqab bo'lgan.", "Zebini xotinlikka olgan amaldor"]
+    ["Akbarali mingboshi","«Mingboshi» — ming xonadonlik volost boshlig'i amali; lavozimi tufayli shunday ataladi (matnda «mulla Akbarali dodxo» ham deyiladi).","Volost boshlig'i, Zebining eri bo'ladigan amaldor"],
+    ["Razzoq so'fi","«So'fi» — taqvodor, namoz-ro'zaga qattiq berilgan kishi; o'ta dindorligi uchun shunday ataladi.","Zebining otasi"],
+    ["Miryoqub epaqa","«Epaqa» — epchil, ishning ko'zini biladigan kishi; matnda xalq bu laqabni unga bejiz bermagani aytiladi.","Akbarali mingboshining ishbilarmon yordamchisi"],
+    ["Poshsho afsunchi","«Afsunchi» — sehrgar, jodugar; hiyla-nayrang bilan ish ko'rgani uchun shunday ataladi.","Mingboshining xotini Poshshaxon"],
+    ["Yodgor echki","«Echki» — tashqi ko'rinishi yoki fe'lini kalaka qiluvchi masxaraomuz laqab.","Mahalliy boylardan Yodgorxo'ja"],
+    ["Umarali puchuq","«Puchuq» — burni puchuq odamga beriladigan, tashqi ko'rinishga oid laqab.","Mahalliy boy Umaraliboy"],
+    ["Hasan kal","«Kal» — sochi to'kilgan odamga beriladigan laqab.","Romandagi ikkinchi darajali obraz"],
+    ["Jadid domla","Yangi usul maktabi tarafdori bo'lgan muallimni xalq «jadid domla» (yoki «no'g'oy domla») deb ataydi.","Toshkentdan kelgan yangi usul muallimi"]
   ],
   "Shum bola": [
-    ["Shum bola", "«Shum» — sho'x, quv, ayyor. Bosh qahramonning sarguzashtlari tufayli olgan laqabi, asar nomi ham shundan.", "Qissa qahramoni Qoravoy"]
+    ["Shum bola","«Shum» — sho'x, quv, hiylakor; qilmishlari tufayli bosh qahramonga berilgan laqab, asar nomi ham shundan.","Qissaning hikoyachi-qahramoni"],
+    ["Asra kal","«Kal» — sochi yo'q odamga beriladigan laqab.","Choyxonadagi samovarchi yigit"],
+    ["Ilhom samovarchi","«Samovarchi» — choyxona yurituvchi; kasbidan olingan laqab.","Qaymoq bozoridagi katta choyxona egasi"],
+    ["Karim jinni","«Jinni» — aqli zaif, telba; ko'chada so'kinib yuradigan telbalardan biri bo'lgani uchun.","Toshkent ko'chalaridagi telbalardan biri"],
+    ["Olim jinni","«Jinni» — telbaligi uchun xalq bergan laqab.","Toshkentning mashhur telbalaridan biri"],
+    ["Eshon oyi","«Eshon» — pir unvoni, «oyi» — ayolga murojaat; xalq bergan laqab.","Toshkent telbalaridan biri"],
+    ["Oysha chevar","«Chevar» — tikuvchi, kashtachi ayol; kasbidan olingan laqab.","Matnda tilga olinadigan tikuvchi ayol"]
   ],
   "Alpomish": [
-    ["Alpomish", "«Alp» — botir, pahlavon. Qo'ng'irot elining bahodiri Hakimbekka berilgan nom; doston nomi ham shundan.", "Hakimbek"]
+    ["Alpomish","«Alp» — botir, pahlavon; Hakimbek yoshligidan bahodirligi uchun «Alpomish» deb ataladi.","Hakimbek — dostonning bosh qahramoni"],
+    ["Surxayl kampir","«Kampir» — keksa ayol; makkor, jodugar kampir sifatida tanilgan.","Qalmoq yurtidagi makkor kampir"],
+    ["Kayqubod cho'pon","«Cho'pon» — qo'y boquvchi; kasbidan olingan nom.","Toychixonning cho'poni, zindondagi Alpomishga yordam beradi"]
   ],
   "Ikki eshik orasi": [
-    ["Umar zakunchi", "«Zakunchi» — ruscha «zakon» (qonun) so'zidan: har gapda qonun-qoidani ro'kach qiladigan, uni o'z manfaatiga buradigan odam.", "Asar qahramonlaridan biri"]
+    ["Orif oqsoqol","«Oqsoqol» — qishloqning obro'li, dono keksasi; xalq unga shunday hurmat bilan murojaat qiladi.","Qishloqning dono oqsoqoli"],
+    ["Komil tabib","«Tabib» — xalq tabobati bilan davolovchi; kasbidan olingan laqab.","Qishloqning tabibi"],
+    ["Umar zakunchi","«Zakunchi» — ruscha «zakon» (qonun) so'zidan; gap-so'zida qonunni ro'kach qiladigan amaldor bo'lgani uchun shunday ataladi.","Ra'noni yo'ldan urgan salbiy obraz"],
+    ["Qora amma","«Amma» — keksa ayolga hurmat bilan murojaat (Qora buvi ham deyiladi).","Yolg'iz o'g'lidan ayrilgan keksa ayol"]
+  ],
+  "Sarob": [
+    ["Murodxo'ja domla","«Xo'ja» — e'tiborli xo'jalar avlodiga mansublik, «domla» — o'qimishli, muallim kishiga unvon.","Saidiyning ustoz-hamfikri, shahar muallimi"]
+  ],
+  "O'g'ri": [
+    ["Qobil bobo","«Bobo» — keksa odamga hurmat bilan qo'shiladigan so'z; matnda doim shunday ataladi.","Ho'kizi o'g'irlangan keksa dehqon"],
+    ["Egamberdi paxtafurush","«Paxtafurush» — paxta sotuvchi savdogar; kasbidan olingan laqab.","Ellikboshining qaynatasi"],
+    ["Ellikboshi","«Ellikboshi» — ellik xonadon boshlig'i amali; hikoyada ismi aytilmay faqat lavozimi bilan ataladi.","O'g'irlikni tekshiruvchi, pora oluvchi mayda amaldor"],
+    ["Amin","«Amin» — qishloq jamoasining boshlig'i; ismi emas, mansabi bilan ataladi.","Qobil boboni masxara qilib pora so'ragan amaldor"]
+  ],
+  "Qutlug' qon": [
+    ["Mirzakarimboy","«Boy» — badavlat odamga qo'shiladigan unvon; butun shaharga mashhur boy bo'lgani uchun.","Yo'lchining tog'asi, boy"],
+    ["Tantiboyvachcha","«Boyvachcha» — boyning erka, dabdabali o'g'li; boylar oilasiga mansubligi uchun.","Mirzakarimboyning kuyovi"],
+    ["Hakimboyvachcha","«Boyvachcha» — boyning o'g'li.","Mirzakarimboyning to'ng'ich farzandi"],
+    ["Salimboyvachcha","«Boyvachcha» — boyning o'g'li.","Mirzakarimboyning o'g'li, Nurining akasi"],
+    ["Shokir ota","«Ota» — keksa, hurmatli kishiga qo'shiladigan so'z; Yo'lchi va singlisiga otalik qilgani uchun.","Kosib chol, «qutlug' qon» iborasini aytgan kishi"],
+    ["Olimxon ellikboshi","«Ellikboshi» — ellik xonadon boshlig'i amali.","Mahalla amaldori"],
+    ["Qambar cho'loq","«Cho'loq» — oqsoq kishiga beriladigan laqab.","Romandagi ikkinchi darajali obraz"]
+  ],
+  "Navoiy": [
+    ["Mo'min mirzo","«Mirzo» — temuriy shahzodalarga beriladigan unvon (amirzoda).","Badiuzzamonning o'g'li, temuriy shahzoda"],
+    ["Xadicha begim","«Begim» — saroy ayollari, malikalarga beriladigan unvon.","Husayn Boyqaroning xotini"],
+    ["Shayx Bahlul","«Shayx» — so'fiylik yo'lidagi pir, ruhoniy unvoni.","Romandagi diniy arbob"],
+    ["Xo'ja Afzal","«Xo'ja» — e'tiborli xo'jalar avlodiga mansublikni bildiruvchi unvon.","Saroy amaldori"],
+    ["Jomiy","«Jomiy» — Jom shahridan ekanligini bildiruvchi nisba-laqab (Abdurahmon Jomiy).","Fors shoiri, Navoiyning ustozi"]
+  ],
+  "Boy ila xizmatchi": [
+    ["Solihboy","«Boy» — badavlat kishi; xonadon egasi va boy bo'lgani uchun ismiga qo'shiladi.","Dramadagi boy, G'ofirning xo'jayini"],
+    ["Poshsho oyim","«Oyim» — boy xonadon bekasiga hurmat so'zi.","Solihboyning xotinlaridan biri"],
+    ["Sifat buvi","«Buvi» — ayolga hurmat bilan qo'shiladigan so'z.","Solihboy xonadonidagi qo'shmachi xotin"],
+    ["Hoji ona","«Hoji» — haj qilgan kishi unvoni, «ona» — keksa ayolga murojaat.","Solihboy xonadonidagi keksa ayol"]
+  ],
+  "Abulfayzxon": [
+    ["Abulfayzxon","«Xon» — Buxoro hukmdori unvoni.","Buxoro xoni, irodasiz hukmdor"],
+    ["Rahimbiy otaliq","«Biy» — urug' boshlig'i, «otaliq» — xonning bosh vaziri, homiysi; mang'it urug'i boshlig'i va vazir bo'lgani uchun.","Abulfayzxonning kuyovi va vaziri, bosh antagonist"],
+    ["Ibrohimbiy","«Biy» — urug' boshlig'i unvoni; kenagas urug'ining oqsoqoli bo'lgani uchun.","Ko'r, ammo ziyrak keksa, asarning axloqiy ovozi"],
+    ["Qozi Nizom","«Qozi» — shariat sudyasi lavozimi.","Abulfayzxonni o'ldirishga fatvo yozgan ulamo"],
+    ["Oxun","«Oxun» — diniy ilm egasi, mulla unvoni; obraz shu unvon bilan ataladi.","Rahimbiyga diniy asos beruvchi saroy ulamosi"]
+  ],
+  "Sariq devni minib": [
+    ["Ro'zivoy traktorchi","«Traktorchi» — traktor haydovchi; kasbidan olingan laqab.","Hoshimjonning otasi"],
+    ["Puchuqqinam","«Puchuq» — burni puchuq; Hoshimjon opasini masxaralab shunday ataydi.","Hoshimjonning opasi Oyshaxon"]
+  ],
+  "Ulug'bek xazinasi": [
+    ["Mirzo Ulug'bek","«Ulug'bek» — «buyuk hukmdor» ma'nosidagi laqab (asl ismi Muhammad Tarag'ay), «Mirzo» — temuriy shahzoda unvoni.","Romanning bosh qahramoni, olim va hukmdor"],
+    ["Ali Qushchi","«Qushchi» — ov qushlarini boquvchi; otasi saroyda qushchi bo'lgani uchun shu laqab bilan tanilgan.","Ulug'bekning shogirdi, rasadxona olimi"],
+    ["Qalandar Qarnoqiy","«Qarnoqiy» — Qarnoq qishlog'idan ekanligini bildiruvchi nisba-laqab.","Ulug'bek merosini saqlashga yordam beruvchi qahramon"],
+    ["Abdullatif Mirzo","«Mirzo» — temuriy shahzoda unvoni.","Ulug'bekning o'g'li va raqibi"]
+  ],
+  "Yulduzli tunlar": [
+    ["Bobur","«Bobur» — «yo'lbars» ma'nosidagi laqab bo'lib, Zahiriddin Muhammadning nomiga aylanib ketgan.","Romanning bosh qahramoni"],
+    ["Xonzoda begim","«Begim» — temuriy malika va saroy ayollariga beriladigan unvon.","Boburning opasi"],
+    ["Shayboniyxon","«Xon» — hukmdor unvoni; Dashti Qipchoq o'zbeklari xoni bo'lgani uchun.","Boburning asosiy raqibi"]
+  ],
+  "Farhod va Shirin": [
+    ["Xusrav Parviz","«Parviz» — «g'olib, muzaffar» ma'nosidagi laqab; Eron shahanshohi shu nom bilan tanilgan.","Eron hukmdori, Farhodning raqibi"],
+    ["Shopur naqqosh","«Naqqosh» — rassom, bezakchi; kasbidan olingan laqab.","Farhodning do'sti, rassom"],
+    ["Suqrot hakim","«Hakim» — donishmand, faylasuf unvoni.","Farhod borib ko'rgan donishmand"]
+  ],
+  "Ufq": [
+    ["Inoyat oqsoqol","«Oqsoqol» — qishloqning keksa boshlig'i; xasisligi va qarg'ishi bilan tanilgan keksa.","Nizomjon, A'zamjon va Risolatning otasi"],
+    ["Jinoyat oqsoqol","Inoyat ismi «jinoyat» so'ziga o'xshatilib, qilmishlari uchun xalq qo'ygan kinoyali laqab.","Inoyat oqsoqol"],
+    ["Jannat xola","«Xola» — keksa ayolga hurmat bilan qo'shiladigan so'z.","Ikromjonning xotini, Tursunboyning onasi"],
+    ["Esh polvon","«Polvon» — kurashchi, pahlavon.","Farg'ona kanali qurilishidagi kurashchi"],
+    ["Rayimberdi rais","«Rais» — kolxoz raisi lavozimi.","Kolxoz raisi"]
+  ],
+  "Shaytanat": [
+    ["Asadbek","«Bek» — jinoyat olamidagi hukmronligi, boshliqligi uchun ismiga qo'shilgan unvon.","Jinoiy guruh boshlig'i, markaziy obraz"],
+    ["Kesakpolvon","«Kesak» — quruq tuproq bo'lagi; pul o'rniga kesak to'la belbog'ni o'g'irlagani uchun berilgan kinoyali laqab, «polvon» — pahlavon.","Haydar Asrorov, Asadbekning yordamchisi"],
+    ["Chuvrindi","«Chuvrindi» — eski latta; kamsituvchi laqab.","Mahmud, Asadbekning qo'riqchisi"],
+    ["Xumkalla","«Xum» — katta ko'za; boshi katta odamga beriladigan, tashqi ko'rinishga oid laqab.","Murodilla, qimorboz"],
+    ["Hosil boyvachcha","«Boyvachcha» — boyning erka o'g'li; boy, dabdabali hayoti uchun.","Jinoiy guruh a'zosi"],
+    ["Xolid domla","«Domla» — olim, muallim kishiga hurmat unvoni.","Tarixchi olim"]
   ]
+};
+
+// Asar → muallif (reytingda bog'lash uchun)
+window.ASAR_MUALLIF = {
+  "O'tkan kunlar":"Abdulla Qodiriy",
+  "Mehrobdan chayon":"Abdulla Qodiriy",
+  "Obid ketmon":"Abdulla Qodiriy",
+  "Kecha va kunduz":"Cho'lpon",
+  "Shum bola":"G'afur G'ulom",
+  "Ikki eshik orasi":"O'tkir Hoshimov",
+  "Sarob":"Abdulla Qahhor",
+  "O'g'ri":"Abdulla Qahhor",
+  "Qutlug' qon":"Oybek",
+  "Navoiy":"Oybek",
+  "Boy ila xizmatchi":"Hamza Hakimzoda Niyoziy",
+  "Abulfayzxon":"Abdurauf Fitrat",
+  "Sariq devni minib":"Xudoyberdi To'xtaboyev",
+  "Ulug'bek xazinasi":"Odil Yoqubov",
+  "Yulduzli tunlar":"Pirimqul Qodirov",
+  "Farhod va Shirin":"Alisher Navoiy",
+  "Ufq":"Said Ahmad",
+  "Shaytanat":"Tohir Malik"
 };
