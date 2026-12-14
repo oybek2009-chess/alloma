@@ -1408,14 +1408,14 @@ function reytingTurlari() {
     { id: "qomus", nom: "Qomusiy olimlar", ik: "lightbulb", sar: "Eng ko'p sohada ijod qilganlar", izoh: "Sohalari soni — qomusiy (ensiklopedik) bilim egalari.",
       q: A.map(x => al(x, sohalar(x).length, "soha", sohalar(x).slice(0, 5).join(", ") + (sohalar(x).length > 5 ? " …" : ""))).filter(r => r.qiymat > 1) },
     { id: "qahramon", nom: "Qahramonlar", ik: "users", sar: "Qahramonlarining laqablari eng ko'p asarlar", izoh: "Asardagi qahramonlarga berilgan laqablar soni.",
-      q: Object.entries(window.ASAR_LAQAB || {}).map(([k, v]) => { const a = A.find(x => norm(x.asar || "").includes(norm(k))); return { x: a, nom: k, qiymat: v.length, birlik: "laqab", izoh: (a ? a.ism + " · " : "") + v.map(l => l[0]).slice(0, 2).join(", "), href: a ? `#alloma/${idx(a)}` : "", kitob: true }; }) },
+      q: Object.entries(window.ASAR_LAQAB || {}).map(([k, v]) => { const a = A.find(x => norm(x.asar || "").includes(norm(k))); return { x: a, nom: k, qiymat: v.length, birlik: "laqab", izoh: (a ? a.ism + " · " : "") + v.map(l => l[0]).slice(0, 2).join(", "), href: a ? `#alloma/${idx(a)}` : "", kitob: true, hajmsiz: true }; }) },
     { id: "maqol", nom: "Maqollar", ik: "message-circle", sar: "Eng batafsil izohlangan maqol va iboralar", izoh: "Ma'nosi, kelib chiqishi, misol, tarjimalar va muqobillardagi so'zlar soni bo'yicha.",
       q: MAQOLLAR.map((m, i) => ({ nom: m.matn, qiymat: ["manosi", "kelib", "misol", "en", "enIzoh", "enKelib", "ru", "turkiy"].map(k => [].concat(m[k] || []).join(" ")).join(" ").split(/\s+/).filter(w => /[\p{L}\d]/u.test(w)).length, birlik: "so'z", izoh: m.manosi, maqol: i, harf: "“" })) }
-  ].map(t => ({ ...t, q: [...t.q].sort((a, b) => (t.kichik ? a.qiymat - b.qiymat : b.qiymat - a.qiymat) || (b.x ? hajm(b.x) : 0) - (a.x ? hajm(a.x) : 0)) }));
+  ].map(t => ({ ...t, q: [...t.q].sort((a, b) => (t.kichik ? a.qiymat - b.qiymat : b.qiymat - a.qiymat) || (b.x && !b.hajmsiz ? hajm(b.x) : 0) - (a.x && !a.hajmsiz ? hajm(a.x) : 0) || String(a.nom).localeCompare(b.nom)) }));
 }
 // O'rinlar: teng natija — teng o'rin (1, 2, 2, 4 …)
 // O'rinlar ketma-ket; teng natijada Vikipediyadagi mashhurlik hal qiladi (hajm bo'lmasa — teng o'rin)
-const orinlar = q => { let o = 0; return q.map((r, i) => (i && r.qiymat === q[i - 1].qiymat && !(r.x && hajm(r.x)) ? o : (o = i + 1))); };
+const orinlar = q => { let o = 0; return q.map((r, i) => (i && r.qiymat === q[i - 1].qiymat && !(r.x && !r.hajmsiz && hajm(r.x)) ? o : (o = i + 1))); };
 const qiymatMatn = (r) => r.birlik.startsWith("-yil") ? `${r.qiymat}${r.birlik}` : `${Math.floor(r.qiymat)} ${r.birlik}`;
 function reytingYuz(r) {
   if (r.x) return portret(r.x);
@@ -1430,7 +1430,7 @@ function reytingRoyxat(t) {
       <span class="rt-toj">${o[i] === 1 ? ikon("crown") : o[i]}</span>${o.filter(v => v === o[i]).length > 1 ? `<span class="rt-teng" title="Natijasi teng">teng</span>` : ""}${reytingYuz(q[i])}
       <b>${esc(q[i].nom)}</b><span class="rt-qiymat">${qiymatMatn(q[i])}</span><small>${esc(q[i].izoh)}</small>
       <span class="rt-pog"><em>${o[i]}</em></span></a>`).join("");
-  return `<div class="rt-sar"><h2><i data-ik=${t.ik}></i> ${esc(t.sar)}</h2><p class="muted">${esc(t.izoh)} · ${t.q.length} ta ishtirokchi${HAJM && t.id !== "mashhur" && t.q[0]?.x ? " · teng natijada Vikipediyadagi mashhurlik hal qiladi" : ""}</p></div>
+  return `<div class="rt-sar"><h2><i data-ik=${t.ik}></i> ${esc(t.sar)}</h2><p class="muted">${esc(t.izoh)} · ${t.q.length} ta ishtirokchi${HAJM && t.id !== "mashhur" && t.q[0]?.x && !t.q[0].hajmsiz ? " · teng natijada Vikipediyadagi mashhurlik hal qiladi" : ""}</p></div>
     <div class="rt-shohsupa">${supa}</div>
     <ol class="rt-royxat">${q.slice(3).map((r, j) => `<li style="--i:${j}"><a ${rtAttr(r)}>
       <span class="rt-o">${o[j + 3]}</span>${reytingYuz(r)}<span class="rt-nom"><b>${esc(r.nom)}</b><small>${esc(r.izoh)}</small></span>
