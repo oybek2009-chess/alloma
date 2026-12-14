@@ -1460,3 +1460,55 @@ addEventListener("hashchange", marshrut);
 marshrut();
 portretlarniYukla();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+// ================= Ustozga syurpriz =================
+(() => {
+  const qator = document.querySelector(".f-ustoz");
+  if (!qator) return;
+  qator.setAttribute("role", "button");
+  qator.setAttribute("tabindex", "0");
+  qator.title = "Bosing — kichik syurpriz";
+  const HARFLAR = "AaBbDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvXxYyZzO'G'ShCh".replace(/'/g, "ʻ").match(/[A-Za-zʻ]ʻ?|Sh|Ch/g);
+  const och = () => {
+    if (document.querySelector(".ustoz-oyna")) return;
+    const kam = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const o = document.createElement("div");
+    o.className = "ustoz-oyna";
+    o.innerHTML = `<div class="uo-harflar" aria-hidden="true"></div>
+      <div class="uo-karta" role="dialog" aria-modal="true" aria-labelledby="uo-sar">
+        <button class="uo-yop" aria-label="Yopish"><i data-ik=x></i></button>
+        <div class="uo-gul" aria-hidden="true">🌷</div>
+        <small>Ona tili va adabiyot ustozim</small>
+        <h2 id="uo-sar">Nasiba Imamnazarova</h2>
+        <blockquote>Haq yo'linda kim senga bir harf o'qitmish ranj ila,<br>Aylamak bo'lmas ado oning haqin yuz ganj ila.<cite>— Alisher Navoiy</cite></blockquote>
+        <p>Har bir harfni, har bir so'zning qadrini o'rgatganingiz uchun rahmat. Bu saytdagi har bir alloma, har bir maqol — sizning darslaringizdan unib chiqqan bir nihol.</p>
+        <div class="uo-maqol">«Ustoz — otangdek ulug'»</div>
+        <span class="uo-imzo">Shogirdingiz — Oybek</span>
+      </div>`;
+    document.body.appendChild(o);
+    const r = qator.getBoundingClientRect();
+    o.style.setProperty("--x", (r.left + r.width / 2) + "px");
+    o.style.setProperty("--y", (r.top + r.height / 2) + "px");
+    if (!kam) {
+      const joy = o.querySelector(".uo-harflar");
+      for (let i = 0; i < 42; i++) {
+        const h = document.createElement("span");
+        h.textContent = i % 7 === 0 ? "🌷" : HARFLAR[Math.floor(Math.random() * HARFLAR.length)];
+        h.style.left = Math.random() * 100 + "%";
+        h.style.fontSize = (14 + Math.random() * 26) + "px";
+        h.style.animationDelay = (Math.random() * 2.4) + "s";
+        h.style.animationDuration = (4 + Math.random() * 4) + "s";
+        h.style.setProperty("--siljish", (Math.random() * 120 - 60) + "px");
+        joy.appendChild(h);
+      }
+    }
+    requestAnimationFrame(() => o.classList.add("ochiq"));
+    const yop = () => { o.classList.remove("ochiq"); o.classList.add("yopilmoqda"); setTimeout(() => o.remove(), 450); removeEventListener("keydown", tugma); qator.focus({ preventScroll: true }); };
+    const tugma = e => { if (e.key === "Escape") yop(); };
+    addEventListener("keydown", tugma);
+    o.addEventListener("click", e => { if (e.target === o || e.target.closest(".uo-yop")) yop(); });
+    o.querySelector(".uo-yop").focus({ preventScroll: true });
+  };
+  qator.addEventListener("click", och);
+  qator.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); och(); } });
+})();
