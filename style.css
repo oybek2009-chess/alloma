@@ -1253,3 +1253,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
 }
 /* Telefonda 6 bandli pastki menyu sig'sin */
 @media (max-width: 760px) { .nav a { font-size: 10px; padding: 7px 1px; } }
+
+/* Ustozga minnatdorchilik — sezilar-sezilmas */
+.f-past .f-ustoz { flex-basis: 100%; text-align: center; font-size: 11.5px; font-style: italic; opacity: .55; transition: opacity .3s; }
+.f-past .f-ustoz:hover { opacity: .95; }
+.f-past .f-ustoz b { font-weight: 600; color: #c9a35a; }
