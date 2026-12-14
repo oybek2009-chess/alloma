@@ -1388,3 +1388,4 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display:
   .uo-chiziq path, .uo-imzo text { animation: none; stroke-dashoffset: 0; fill: var(--oltin2); }
   .uo-fazilat > div { animation: none; opacity: 1; transform: none; }
 }
+.uo-navoiy .portret img { object-fit: cover; object-position: 50% 8%; }
