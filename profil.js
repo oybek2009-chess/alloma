@@ -283,3 +283,269 @@ Object.assign(window.PROFIL, {
     laqab: [["O'zbekiston xalq shoiri", "Davlat faxriy unvoni", "O'zbekiston davlati"]]
   }
 });
+
+
+// Qo'shimcha: manbalardan (uz.wikipedia, ziyouz, kun.uz) tekshirilgan taxallus va unvonlar.
+// Faqat profilda shu maydon bo'sh bo'lsa qo'shiladi.
+;(function (Q) {
+  for (const [k, v] of Object.entries(Q)) {
+    const p = window.PROFIL[k] || (window.PROFIL[k] = {});
+    for (const f of ["taxallus", "laqab"]) if (v[f] && v[f].length && !(p[f] || []).length) p[f] = v[f];
+  }
+})({
+  "Muhammad al-Xorazmiy": {
+    taxallus: [["Abu Abdulloh Muhammad ibn Muso al-Xorazmiy","To'liq ismi; «al-Xorazmiy» — Xorazmlik"]]
+  },
+  "Ahmad al-Farg'oniy": {
+    taxallus: [["Abu-l-Abbos Ahmad ibn Muhammad ibn Kasir al-Farg'oniy","To'liq ismi; «al-Farg'oniy» — Farg'onalik"]]
+  },
+  "Imom at-Termiziy": {
+    laqab: [["Imom","Hadis ilmida peshvo, yetakchi olim","Musulmon olamidagi olimlar"],["Ad-Dariyr","Ko'zi ojiz — umrining oxirida ko'r bo'lib qolgani uchun","Zamondoshlari, keyingi manbalar"]]
+  },
+  "Abu Nasr Forobiy": {
+    taxallus: [["Abu Nasr Muhammad ibn Muhammad ibn Tarxon ibn Uzlug' al-Forobiy","To'liq ismi; «al-Forobiy» — Forob (O'tror) shahridan"]]
+  },
+  "Abu Rayhon Beruniy": {
+    taxallus: [["Abu Rayhon Muhammad ibn Ahmad al-Beruniy","To'liq ismi; «Beruniy» — shahar tashqarisidan (Kot chekkasidan)"]]
+  },
+  "Abu Ali ibn Sino": {
+    taxallus: [["Abu Ali al-Husayn ibn Abdulloh ibn Sino","To'liq ismi"]]
+  },
+  "Mahmud Koshg'ariy": {
+    laqab: [["Turkshunoslik ilmining asoschisi","Turkiy tillarni ilmiy o'rgangan birinchi olim","Keyingi avlod olimlari"]]
+  },
+  "Yusuf Xos Hojib": {
+    taxallus: [["Yusuf Bolasog'uniy","Asl ismi Yusuf; Bolasog'un shahridan"]]
+  },
+  "Mahmud az-Zamaxshariy": {
+    taxallus: [["Abulqosim Mahmud ibn Umar az-Zamaxshariy","To'liq ismi; «az-Zamaxshariy» — Xorazmdagi Zamaxshar qishlog'idan"]]
+  },
+  "Ahmad Yassaviy": {
+    taxallus: [["Qul Xoja Ahmad","Hikmatlarida o'zini shunday atagan — «Xudoning quli Xoja Ahmad», kamtarlik ifodasi"],["Xoja Ahmad Yassaviy","To'liq ismi; «Yassaviy» — Yassi (Turkiston) shahridan"]]
+  },
+  "Najmiddin Kubro": {
+    taxallus: [["Abu-l-Jannob Ahmad ibn Umar al-Xivaqiy","Asl ismi; «al-Xivaqiy» — Xivalik"]]
+  },
+  "Bahouddin Naqshband": {
+    taxallus: [["Muhammad ibn Muhammad al-Buxoriy","Asl ismi; «Bahouddin» va «Naqshband» — keyin berilgan laqablar"]]
+  },
+  "Lutfiy": {
+    taxallus: [["Lutfiy","«Lutf» — marhamat, nafosat so'zidan olingan taxallus"]]
+  },
+  "Durbek": {
+    taxallus: [["Durbek","Shoirning taxallusi; asl ismi manbalarda saqlanmagan"]]
+  },
+  "Sakkokiy": {
+    laqab: [["Mavlono","Ilm va she'r ahliga hurmat bilan murojaat — «ustozimiz»","Alisher Navoiy"]]
+  },
+  "Atoiy": {
+    laqab: [["Mavlono","Ilm va she'r ahliga hurmat bilan murojaat","Alisher Navoiy («Majolis un-nafois»)"],["Shayxzoda","Shayxlar avlodidan — Ahmad Yassaviy avlodiga mansub","Devoni nomida: «Devoni Shayxzoda Atoiy»"]]
+  },
+  "Ali Qushchi": {
+    taxallus: [["Mavlono Alouddin Ali ibn Muhammad Qushchi Samarqandiy","To'liq ismi; «Qushchi» — otasi Ulug'bek saroyida qushchi bo'lgani uchun"]]
+  },
+  "So'fi Olloyor": {
+    taxallus: [["Olloyor (Ollohyor)","Asl ismi — «Allohning do'sti»; «So'fi» — tasavvuf ahli ekaniga ishora"]]
+  },
+  "Ogahiy": {
+    laqab: [["Mirob","Xiva xonligida sug'orish ishlari boshlig'i — Munisdan keyin shu lavozimni egallagan","Xiva xonligi saroyi"]]
+  },
+  "Mahmudxo'ja Behbudiy": {
+    taxallus: [["Behbudiy","Otasi Behbudxo'ja ismidan olingan nisba"],["Mahmudxo'ja ibn Behbudxo'ja","To'liq ismi"]]
+  },
+  "Abdulla Avloniy": {
+    laqab: [["Mehnat Qahramoni","Ma'rifat va maorif yo'lidagi xizmatlari uchun berilgan unvon","Sovet hukumati, 1927"],["Ma'rifatparvar shoir","Xalqni ilm-ma'rifatga chorlagan shoir","Adabiyotshunoslar"]]
+  },
+  "Munavvarqori Abdurashidxonov": {
+    taxallus: [["Munavvar qori Abdurashidxon o'g'li","Asl ismi; «qori» — Qur'onni yod bilgani uchun"]]
+  },
+  "Abdurauf Fitrat": {
+    laqab: [["Birinchi o'zbek professori","Professor unvonini olgan birinchi o'zbek olimi","Leningrad davlat universiteti, 1926"],["Zullisonayn adib","Ikki tilda ijod qilgan yozuvchi","Adabiyotshunoslar"]]
+  },
+  "Hamza Hakimzoda Niyoziy": {
+    laqab: [["O'zbekiston xalq shoiri","Birinchi bo'lib berilgan faxriy unvon (ba'zi manbalarda «xalq yozuvchisi»)","O'zbekiston SSR hukumati, 1926"],["Birinchi o'zbek dramaturgi","O'zbek dramaturgiyasining boshlovchisi","Adabiyotshunoslar"]]
+  },
+  "Abdulla Qodiriy": {
+    laqab: [["O'zbek romanchiligining asoschisi","Birinchi o'zbek romani «O'tkan kunlar» muallifi","Adabiyotshunoslar"]]
+  },
+  "Cho'lpon": {
+    laqab: [["Zamonaviy o'zbek she'riyatining asoschisi","Yangi o'zbek she'riyatini boshlab bergan shoir","Adabiyotshunoslar"]]
+  },
+  "G'afur G'ulom": {
+    taxallus: [["G'ulom","Asosiy ijodiy nomi"],["Mirzo","Ayrim asarlarida qo'llagan taxallusi"]],
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1963"],["Akademik","O'zbekiston Fanlar akademiyasining haqiqiy a'zosi","O'zbekiston FA, 1943"]]
+  },
+  "Oybek": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1965"],["Akademik","O'zbekiston Fanlar akademiyasining haqiqiy a'zosi","O'zbekiston FA, 1943"]]
+  },
+  "Abdulla Qahhor": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1967"]]
+  },
+  "Hamid Olimjon": {
+    taxallus: [["Hamid Olimjonovich Azimov","Asl ismi"]],
+    laqab: [["Shodlik va baxt kuychisi","1930-yillardagi quvnoq, nikbin she'rlari uchun","Adabiyotshunoslar"],["Fanlar akademiyasi muxbir a'zosi","Ilmiy unvon","O'zbekiston FA, 1943"]]
+  },
+  "Mirtemir": {
+    taxallus: [["Mirtemir","Ijodda faqat ismini qo'llagan; asl ismi Mirtemir Tursunov"]],
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1971"]]
+  },
+  "Zulfiya": {
+    taxallus: [["Zulfiya Isroilova","Asl ismi"],["Samir","Ijodda qo'llagan taxallusi"]]
+  },
+  "Said Ahmad": {
+    laqab: [["O'zbekiston Qahramoni","Mamlakatning eng yuksak unvoni","O'zbekiston Prezidenti, 1999"],["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1980"]]
+  },
+  "Odil Yoqubov": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1985"]]
+  },
+  "Pirimqul Qodirov": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1988"]]
+  },
+  "Erkin Vohidov": {
+    laqab: [["O'zbekiston Qahramoni","Mamlakatning eng yuksak unvoni","O'zbekiston Prezidenti, 1999"],["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1987"]]
+  },
+  "Shukur Xolmirzayev": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston hukumati, 1991"]]
+  },
+  "Abdulla Oripov": {
+    laqab: [["O'zbekiston Qahramoni","Mamlakatning eng yuksak unvoni","O'zbekiston Prezidenti, 1998"],["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati"]]
+  },
+  "O'tkir Hoshimov": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston hukumati, 1991"]]
+  },
+  "Rauf Parfi": {
+    taxallus: [["O'zturk","Ijodda qo'llagan taxallusi"]],
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston hukumati"]]
+  },
+  "Tohir Malik": {
+    taxallus: [["Tohir Abdumalikovich Hobilov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston Prezidenti, 2000"],["O'zbek ilmiy fantastikasi asoschilaridan biri","O'zbek ilmiy-fantastik adabiyotini boshlaganlardan","Adabiyotshunoslar"]]
+  },
+  "Shavkat Rahmon": {
+    laqab: [["O'zbekistonda xizmat ko'rsatgan madaniyat xodimi","Davlat faxriy unvoni","O'zbekiston hukumati, 1996"]]
+  },
+  "Shayx Muhammad Sodiq Muhammad Yusuf": {
+    taxallus: [["Muhammad Sodiq Muhammad Yusuf ibn Muhammad Ali","To'liq ismi; «Shayx» — diniy-ilmiy martabasi"]]
+  },
+  "Muhammad Yusuf": {
+    taxallus: [["Muhammadjon Yusupov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq shoiri","Xalq e'tirof etgan shoir — davlat unvoni","O'zbekiston hukumati, 1998"]]
+  },
+  "Imom ad-Dorimiy": {
+    laqab: [["Hofiz","Yuz minglab hadisni yod bilgan muhaddis","Hadis olimlari"],["Shayx ul-Islom","Islom shayxi — Samarqandda shu mansabda bo'lgan","Samarqand ahli, zamondoshlari"],["Imom","Peshvo, yetakchi olim; Abu Hotim: «o'z zamonasining imomi»","Keyingi avlod olimlari"]]
+  },
+  "Hakim at-Termiziy": {
+    taxallus: [["Abu Abdulloh Muhammad ibn Ali ibn Hasan at-Termiziy","Asl ismi"]]
+  },
+  "Abu Abdulloh al-Xorazmiy": {
+    taxallus: [["Muhammad ibn Ahmad al-Xorazmiy","Asl ismi"]],
+    laqab: [["al-Kotib","Kotib, mirzo — Somoniylar saroyida kotib bo'lgani uchun","Zamondoshlari"]]
+  },
+  "Abul Mu'in an-Nasafiy": {
+    laqab: [["Sayf ul-haq va-d-din","Haqiqat va dinning qilichi","Keyingi avlod olimlari"],["Ahli sunna val-jamoa raisi","Sunniy aqida (moturidiya) peshvosi","Keyingi avlod olimlari"]]
+  },
+  "Abdulxoliq G'ijduvoniy": {
+    laqab: [["Xojai Jahon","Olam xojasi — buyuk ustoz","Muridlari va xojagon tariqati ahli"]]
+  },
+  "Rabg'uziy": {
+    laqab: [["Qozi","Rabotog'uz qozisi bo'lgani uchun berilgan nom","Zamondoshlari"],["Nosiruddin","Dinning yordamchisi — faxriy laqab","Zamondoshlari"]]
+  },
+  "Qutb Xorazmiy": {
+    taxallus: [["Qutb","Qutb — markaz, yetakchi; tasavvufda eng yuksak darajadagi valiy"]]
+  },
+  "Xorazmiy": {
+    taxallus: [["Xorazmiy","Xorazmlik — tug'ilgan yurtiga nisbat"]]
+  },
+  "Sayfi Saroyi": {
+    taxallus: [["Sayfi","Qilichli (sayf — qilich)"],["Saroyi","Oltin O'rda poytaxti Saroy shahridan"]]
+  },
+  "Husayn Boyqaro": {
+    laqab: [["Abulg'oziy","G'oziylar otasi — g'olib jangchi","Saroy tarixchilari (Xondamir va b.)"],["Bahodirxon","Botir xon","Saroy tarixchilari"]]
+  },
+  "Muhammad Solih": {
+    taxallus: [["Solih","Solih — yaxshi, taqvodor"]]
+  },
+  "Mirzo Haydar Dug'lat": {
+    taxallus: [["Muhammad Haydar Ko'ragon","Asl ismi"]],
+    laqab: [["Mirzo","Amirzoda — shahzoda nasabli kishiga beriladigan unvon","Zamondoshlari"]]
+  },
+  "Gulbadanbegim": {
+    laqab: [["Begim","Oliy nasabli ayollarga beriladigan hurmat unvoni","Boburiylar saroyi"]]
+  },
+  "Munis Xorazmiy": {
+    laqab: [["Mirob","Suv taqsimotiga mas'ul amaldor — Xiva saroyida bosh mirob bo'lgan","Xiva xonligi saroyi"]]
+  },
+  "Anbar Otin": {
+    taxallus: [["Anbar Farmonqul qizi","Asl ismi (Otin — ayollar maktabi muallimasi)"]]
+  },
+  "Ishoqxon Ibrat": {
+    laqab: [["To'ra","Sayyidlar avlodiga mansublikni bildiruvchi hurmat nomi (Ishoqxon to'ra)","Xalq"]]
+  },
+  "Fozil Yo'ldosh o'g'li": {
+    taxallus: [["Fozil shoir","Baxshi sifatida tanilgan nomi (shoir — xalq baxshisi)"]]
+  },
+  "Sobir Abdulla": {
+    taxallus: [["Sobirjon Abdullayev","Asl ismi"]],
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1965"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1944"]]
+  },
+  "Uyg'un": {
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1965"],["Sotsialistik Mehnat Qahramoni","Oliy davlat unvoni","SSSR hukumati, 1985"],["Fanlar akademiyasi muxbir a'zosi","Ilmiy unvon","O'zbekiston FA, 1974"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1956"]]
+  },
+  "Maqsud Shayxzoda": {
+    taxallus: [["Maqsud Maqsumbek o'g'li Shayxzoda","To'liq ismi"]],
+    laqab: [["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1964"]]
+  },
+  "Yahyo G'ulomov": {
+    taxallus: [["Yahyo G'ulomovich G'ulomov","To'liq ismi"]],
+    laqab: [["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1966"],["O'zbekistonda xizmat ko'rsatgan fan arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1958"]]
+  },
+  "Ibrohim Mo'minov": {
+    taxallus: [["Ibrohim Mo'minovich Mo'minov","To'liq ismi"]],
+    laqab: [["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1956"],["O'zbekistonda xizmat ko'rsatgan fan arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati"],["O'zbekistonda falsafa maktabining asoschisi","Milliy falsafa ilmiy maktabini yaratgan olim","Keyingi avlod olimlari"]]
+  },
+  "Komil Yashin": {
+    taxallus: [["Yashin","Chaqmoq"],["Komil Nu'monov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1972"],["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1968"],["Sotsialistik Mehnat Qahramoni","Oliy davlat unvoni","SSSR hukumati, 1974"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1939"]]
+  },
+  "Izzat Sulton": {
+    taxallus: [["Izzat Otaxonovich Sultonov","Asl ismi"]],
+    laqab: [["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1995"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1964"]]
+  },
+  "Habib Abdullayev": {
+    taxallus: [["Habib Muhammedovich Abdullayev","To'liq ismi"]],
+    laqab: [["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1947"],["Fanlar akademiyasi prezidenti","Akademiya rahbari","O'zbekiston FA, 1956–1962"]]
+  },
+  "Toshmuhammad Sarimsoqov": {
+    taxallus: [["Toshmuhammad Aliyevich Sarimsoqov","To'liq ismi"]],
+    laqab: [["Fanlar akademiyasi akademigi","Ilmiy unvon","O'zbekiston FA, 1943"],["Fanlar akademiyasi prezidenti","Akademiya rahbari","O'zbekiston FA, 1947–1952"],["Sotsialistik Mehnat Qahramoni","Oliy davlat unvoni","SSSR hukumati, 1990"],["O'zbekistonda xizmat ko'rsatgan fan arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1960"]]
+  },
+  "Shuhrat": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1983"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1978"]]
+  },
+  "Turob To'la": {
+    taxallus: [["Turob To'laxo'jayev","Asl ismi"]],
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1988"],["O'zbekistonda xizmat ko'rsatgan san'at arbobi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1967"]]
+  },
+  "Asqad Muxtor": {
+    taxallus: [["Asqad Muxtorov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1980"]]
+  },
+  "Ozod Sharafiddinov": {
+    laqab: [["O'zbekiston Qahramoni","Oliy davlat unvoni","O'zbekiston Prezidenti, 2002"]]
+  },
+  "Xudoyberdi To'xtaboyev": {
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston hukumati, 1991"],["O'zbekistonda xizmat ko'rsatgan madaniyat xodimi","Davlat faxriy unvoni","O'zbekiston SSR hukumati, 1982"]]
+  },
+  "Muhammad Ali": {
+    taxallus: [["Muhammad Ali Ahmedov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston Prezidenti, 1992"],["O'zbekistonda xizmat ko'rsatgan yoshlar murabbiysi","Davlat faxriy unvoni","O'zbekiston Prezidenti, 2021"]]
+  },
+  "Anvar Obidjon": {
+    laqab: [["O'zbekiston xalq shoiri","Davlat faxriy unvoni","O'zbekiston Prezidenti, 1998"]]
+  },
+  "Erkin A'zam": {
+    taxallus: [["Erkin Normamatovich A'zamov","Asl ismi"]],
+    laqab: [["O'zbekiston xalq yozuvchisi","Davlat faxriy unvoni","O'zbekiston Prezidenti, 2016"],["O'zbekistonda xizmat ko'rsatgan jurnalist","Davlat faxriy unvoni","O'zbekiston hukumati"]]
+  }
+});
+

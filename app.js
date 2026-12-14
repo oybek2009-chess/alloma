@@ -784,9 +784,9 @@ function profilSahifa(i) {
       <div class="bolim" id="b-tarjimai"><h3><i data-ik=library></i> Batafsil tarjimai hol</h3><div id="p-wiki">${w ? '<div class="skelet"></div><div class="skelet"></div><div class="skelet" style="width:60%"></div>' : '<div class="bo">Batafsil ma\'lumot hali qo\'shilmagan.</div>'}</div></div>
     </div><div>
       <div class="bolim" id="b-taxallus"><h3><i data-ik=feather></i> O'zi ishlatgan ism va taxalluslar</h3>
-        ${taxallus.length ? taxallus.map(([n, m]) => `<div class="qator"><b>${esc(n)}</b>${m ? `<div class="muted">${esc(m)}</div>` : ""}</div>`).join("") : '<div class="bo">Hozircha ma\'lumot kiritilmagan.</div>'}</div>
+        ${taxallus.length ? taxallus.map(([n, m]) => `<div class="qator"><b>${esc(n)}</b>${m ? `<div class="muted">${esc(m)}</div>` : ""}</div>`).join("") : `<div class="bo">Manbalarda «${esc(x.ism)}» dan boshqa taxallus qayd etilmagan.</div>`}</div>
       <div class="bolim" id="b-laqab"><h3><i data-ik=tag></i> Unga berilgan laqablar</h3>
-        ${laqab.length ? laqab.map(([n, m, kim]) => `<div class="qator"><b>«${esc(n)}»</b><div>${esc(m)}</div><div class="kim"><i data-ik=user></i> ${esc(kim)}</div></div>`).join("") : '<div class="bo">Hozircha ma\'lumot kiritilmagan.</div>'}</div>
+        ${laqab.length ? laqab.map(([n, m, kim]) => `<div class="qator"><b>«${esc(n)}»</b><div>${esc(m)}</div><div class="kim"><i data-ik=user></i> ${esc(kim)}</div></div>`).join("") : '<div class="bo">Manbalarda unga berilgan alohida laqab yoki unvon qayd etilmagan. Bilsangiz, <a href="https://t.me/x3_stone" target="_blank" rel="noopener">Telegram orqali yuboring</a>.</div>'}</div>
       ${ismlar.length ? `<div class="bolim"><h3><i data-ik=a-large-small></i> Ismining ma'nosi</h3>${ismlar.map(n => `<div class="qator"><b>${esc(n.ism)}</b> <span class="tag">${esc(n.til)}</span><div>${esc(n.manosi)}</div></div>`).join("")}</div>` : ""}
       <div class="bolim" id="b-bogliq"><h3><i data-ik=users></i> Shu ism yoki taxallusdagilar</h3>${oxshash.length ? oxshash.map(mini).join("") : '<div class="bo">Topilmadi.</div>'}</div>
       <div class="bolim"><h3><i data-ik=history></i> Davrdoshlari · ${davrdosh.length}</h3>${davrdosh.slice(0, 8).map(mini).join("")}
