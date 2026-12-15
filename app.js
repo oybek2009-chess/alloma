@@ -1117,11 +1117,11 @@ function haqidaSahifa() {
 
     <section class="hq-blok"><div class="hq-sar"><span>05</span><h2>Mualliflik huquqi</h2></div>
       <div class="hq-huquq">
-        <div class="hq-h ha"><i data-ik=circle-check></i><h3>Mumkin</h3><p>Ta'lim, ilmiy ish va shaxsiy maqsadlarda foydalanish — manba sifatida «Alloma.uz» ko'rsatilsa.</p></div>
+        <div class="hq-h ha"><i data-ik=circle-check></i><h3>Mumkin</h3><p>Ta'lim, ilmiy ish va shaxsiy maqsadlarda foydalanish — manba sifatida «Alloma» va muallif ko'rsatilsa.</p></div>
         <div class="hq-h yoq"><i data-ik=circle-x></i><h3>Mumkin emas</h3><p>Yozma ruxsatsiz tijoriy maqsadda nusxa ko'chirish, sotish yoki boshqa sayt va ilovaga to'liq joylash.</p></div>
-        <div class="hq-h iqtibos"><i data-ik=quote></i><h3>Manba ko'rsatish namunasi</h3><code id="hq-manba">Manba: Alloma.uz — O'zbek tili korpusi, 2026.</code><button data-hq-nusxa><i data-ik=copyright></i> Nusxa olish</button></div>
+        <div class="hq-h iqtibos"><i data-ik=quote></i><h3>Manba ko'rsatish namunasi</h3><code id="hq-manba">Manba: «Alloma» — O'zbek tili korpusi, © 2026 Oybek 2009. https://oybek2009-chess.github.io/alloma/</code><button data-hq-nusxa><i data-ik=copyright></i> Nusxa olish</button></div>
       </div>
-      <p class="hq-izoh"><b>© 2026 Alloma.uz.</b> Dizayn, dastur kodi va Alloma jamoasi yozgan matnlar mualliflik huquqi bilan himoyalangan.</p></section>
+      <p class="hq-izoh"><b>© 2026 Oybek 2009.</b> Dizayn, dastur kodi va muallif tuzgan matnlar mualliflik huquqi bilan himoyalangan. Vikipediya matnlari, Commons rasmlari va Lucide belgilari o'z litsenziyasida qoladi. <a href="https://github.com/oybek2009-chess/alloma/blob/main/MUALLIFLIK.md" target="_blank" rel="noopener">To'liq hujjat →</a></p></section>
 
     <section class="hq-blok"><div class="hq-sar"><span>06</span><h2>Manbalar va litsenziyalar</h2></div>
       <div class="hq-manbalar">

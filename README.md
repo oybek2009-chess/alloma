@@ -20,4 +20,6 @@ npx serve .
 
 Vikipediya matnlari — CC BY-SA 4.0. Rasmlar — Wikimedia Commons, har biri o'z litsenziyasi bilan. Belgilar — Lucide (ISC).
 
-© 2026 Alloma.uz
+Batafsil: [MUALLIFLIK.md](MUALLIFLIK.md)
+
+© 2026 Oybek 2009. Barcha huquqlar himoyalangan.
