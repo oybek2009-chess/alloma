@@ -23,7 +23,7 @@ Quyidagilarning mualliflik huquqi **Oybek 2009** ga tegishli:
 **Manba ko'rsatish namunasi:**
 > Manba: «Alloma» — O'zbek tili korpusi, © 2026 Oybek 2009. https://oybek2009-chess.github.io/alloma/
 
-Ruxsat so'rash uchun: Telegram [@x3_stone](https://t.me/x3_stone).
+Ruxsat so'rash uchun: Telegram [@x3_stone](https://t.me/x3_stone) · Gmail pb8074485@gmail.com · Telefon +998 93 283 81 33.
 
 ## 2. Boshqalarga tegishli qismlar (o'z litsenziyasi bilan)
 

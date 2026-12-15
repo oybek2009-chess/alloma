@@ -68,7 +68,7 @@ function megaChiz() {
   const kun = Math.floor(Date.now() / 864e5), k = kunAllomasi(), mq = MAQOLLAR[kun % MAQOLLAR.length], im = ISMLAR[kun % ISMLAR.length];
   const tun = document.documentElement.dataset.theme === "dark";
   $("mega").innerHTML = `<div class="mega-ichi">
-    <div class="mega-bosh"><div><small>Alloma.uz</small><h2>Barcha bo'limlar</h2></div>
+    <div class="mega-bosh"><div><small>Alloma</small><h2>Barcha bo'limlar</h2></div>
       <div class="mega-izla">${ikon("izla")}<input id="mega-q" type="search" placeholder="Alloma, ism yoki maqol…" autocomplete="off" aria-label="Menyuda qidirish"><kbd>Esc</kbd></div>
       <button class="ikonbtn" data-mega-yop aria-label="Menyuni yopish"><i data-ik=x></i></button></div>
     <div class="mega-natija" id="mega-natija" hidden></div>
@@ -1079,7 +1079,7 @@ function haqidaSahifa() {
   ilova.innerHTML = `<div class="sahifa haqida-yangi">
     <header class="hq-hero" style="--fon:url('fon/temur.jpg')">
       <div class="hq-hero-ichi">
-        <small>Alloma.uz haqida</small>
+        <small>Alloma haqida</small>
         <h1>Ming yillik meros — <em>bir cho'ntakda</em>.</h1>
         <p>Alloma — o'zbek allomalari, ularning asarlari va laqablari, ismlar ma'nosi va xalq maqollarini bir joyga jamlagan bepul ta'lim korpusi. 10–11-sinf o'quvchilari, o'qituvchilar va adabiyot ixlosmandlari uchun.</p>
         <div class="hq-tugmalar"><a class="hq-asosiy" href="#allomalar"><i data-ik=landmark></i> Allomalarni ko'rish</a><a href="#aloqa" data-hq-aloqa><i data-ik=mail></i> Muallif bilan bog'lanish</a></div>
@@ -1110,7 +1110,7 @@ function haqidaSahifa() {
         <div class="hq-m-chap naqsh"><span class="hq-avatar"><i data-ik=pen-tool></i></span><h3>Sayt muallifi</h3><p>Savol, taklif, xato haqida xabar yoki hamkorlik bo'yicha yozing — har bir xabarga javob beriladi.</p></div>
         <div class="aloqa">
           <a href="https://t.me/x3_stone" target="_blank" rel="noopener"><img src="icons/telegram.svg" alt=""><span>Telegram</span><em>@x3_stone</em></a>
-          <a href="mailto:pb8074485@gmail.com?subject=Alloma.uz"><img src="icons/gmail.svg" alt=""><span>Gmail</span><em>pb8074485@gmail.com</em></a>
+          <a href="mailto:pb8074485@gmail.com?subject=Alloma%20sayti"><img src="icons/gmail.svg" alt=""><span>Gmail</span><em>pb8074485@gmail.com</em></a>
           <a href="tel:+998932838133"><img src="icons/telefon.svg" alt=""><span>Telefon</span><em>+998 93 283 81 33</em></a>
         </div>
       </div></section>
